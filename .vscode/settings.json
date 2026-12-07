@@ -1,0 +1,10 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "code-runner.ignoreSelection": true,
+  "code-runner.executorMap": {
+    "python": "\"$workspaceRoot/.venv/Scripts/python.exe\" -u $fullFileName"
+  },
+  "code-runner.executorMapByGlob": {
+    "app.py": "\"$workspaceRoot/.venv/Scripts/python.exe\" -m streamlit run $fullFileName"
+  }
+}

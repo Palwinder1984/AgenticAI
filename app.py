@@ -1,0 +1,180 @@
+from csv import Error as CsvError
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+import plotly.express as px
+import streamlit as st
+
+from market import daily_history, intraday_quote, latest_quote
+from portfolio import EPSILON, FX_TICKER, build_ledger, read_transactions, value_history, xirr
+
+
+SAMPLE = Path(__file__).with_name("sample_transactions.csv")
+
+
+def money(value):
+    return f"{'-' if value < 0 else ''}A${abs(value):,.2f}"
+
+
+def show_portfolio(ledger, histories):
+    rows = []
+    open_positions = {ticker: position for ticker, position in ledger.positions.items() if position.quantity > EPSILON}
+    needs_fx = any(not ticker.endswith(".AX") for ticker in open_positions)
+    fx = latest_quote(FX_TICKER, histories[FX_TICKER]) if needs_fx else None
+    if fx:
+        st.caption(f"AUD/USD · 1 AUD = {fx.price:.5f} USD · {fx.label}")
+    for ticker, position in sorted(open_positions.items()):
+        quote = latest_quote(ticker, histories[ticker])
+        price = quote.price if ticker.endswith(".AX") else quote.price / fx.price
+        value = position.quantity * price
+        gain = value - position.cost
+        rows.append({
+            "Ticker": ticker,
+            "Quantity held": position.quantity,
+            "Average cost (AUD)": position.cost / position.quantity,
+            "Current price (AUD)": price,
+            "Market value (AUD)": value,
+            "Unrealised gain/loss (AUD)": gain,
+            "Unrealised gain/loss (%)": gain / position.cost * 100 if position.cost else None,
+            "Price as of": quote.label,
+        })
+    if not rows:
+        st.info("There are no open positions.")
+        return 0.0
+
+    positions = pd.DataFrame(rows).sort_values("Market value (AUD)", ascending=False)
+    total = float(positions["Market value (AUD)"].sum())
+    st.metric("Current portfolio value", money(total))
+    allocation = px.pie(positions, names="Ticker", values="Market value (AUD)", hole=0.45)
+    allocation.update_traces(hovertemplate="%{label}<br>A$%{value:,.2f}<br>%{percent}<extra></extra>")
+    allocation.update_layout(margin=dict(t=10, b=10, l=10, r=10), height=330)
+    st.subheader("Current allocation")
+    st.plotly_chart(allocation, width="stretch")
+    st.subheader("Open positions")
+    formats = {
+        column: st.column_config.NumberColumn(format="A$ %.2f")
+        for column in positions.columns if column.endswith("(AUD)")
+    }
+    formats["Unrealised gain/loss (%)"] = st.column_config.NumberColumn(format="%.2f%%")
+    formats["Quantity held"] = st.column_config.NumberColumn(format="%.6g")
+    st.dataframe(positions, hide_index=True, column_config=formats, width="stretch")
+    return total
+
+
+def show_performance(ledger, closes, fx, current_value, today):
+    gain = ledger.sold + current_value - ledger.invested
+    rate = xirr([*ledger.cash_flows, (today, current_value)])
+    gain_pct = f"{gain / ledger.invested:+.2%}" if ledger.invested else None
+
+    first, second, third = st.columns(3)
+    first.metric("Total invested", money(ledger.invested))
+    second.metric("Total sold", money(ledger.sold))
+    third.metric("Realised gain/loss", money(ledger.realised))
+    first, second, third = st.columns(3)
+    first.metric("Current value", money(current_value))
+    second.metric("Total return", money(gain), delta=gain_pct)
+    third.metric("XIRR", f"{rate:.2%}" if rate is not None else "Unavailable")
+    if rate is None:
+        st.caption("XIRR requires dated cash flows with a single identifiable annualised return.")
+
+    st.subheader("Portfolio value over time")
+    history = value_history(ledger, closes, fx)
+    if history.isna().any():
+        st.warning("Some days have gaps because a held stock or the FX rate had no available price yet.")
+    chart = px.line(history.rename_axis("Date").reset_index(), x="Date", y=history.name)
+    chart.update_traces(connectgaps=False, hovertemplate="%{x|%d %b %Y}<br>A$%{y:,.2f}<extra></extra>")
+    chart.update_yaxes(tickprefix="A$")
+    chart.update_layout(margin=dict(t=10, r=10), height=385)
+    st.plotly_chart(chart, width="stretch")
+    st.caption("The chart shows holdings at daily market prices. Current value uses the latest available quotes. Cash balances and dividends are excluded.")
+
+
+def show_validation_errors(errors):
+    st.error(f"Found {len(errors)} CSV validation issue(s).")
+    for error in errors[:20]:
+        st.text(error)
+    if len(errors) > 20:
+        st.caption(f"Showing 20 of {len(errors)} issues.")
+
+
+def main():
+    st.set_page_config(page_title="Stock Portfolio Analyzer", page_icon="📈", layout="wide")
+    st.title("Stock Portfolio Analyzer")
+    st.caption("US and ASX holdings in Australian dollars")
+    today = datetime.now(ZoneInfo("Australia/Sydney")).date()
+    upload_tab, portfolio_tab, performance_tab = st.tabs(["Upload", "Portfolio", "Performance"])
+
+    with upload_tab:
+        upload = st.file_uploader("Transactions CSV", type=["csv"])
+        name = upload.name if upload is not None else SAMPLE.name
+        st.caption(f"Loaded {name}")
+        adjusted = True
+        if upload is not None:
+            adjusted = st.checkbox(
+                "Quantities and prices are already split-adjusted",
+                help="Leave unchecked for original broker fills. Enable for files based on split-adjusted Yahoo Finance closes and share quantities.",
+                key=f"split-adjusted-{upload.file_id}",
+            )
+        try:
+            content = upload.getvalue() if upload is not None else SAMPLE.read_bytes()
+            raw, trades, errors = read_transactions(content, today)
+        except (OSError, ValueError) as error:
+            st.error(f"Could not read the CSV. {error}")
+            return
+        except CsvError as error:
+            st.error(f"Malformed CSV. {error}")
+            return
+        st.dataframe(raw, hide_index=True, width="stretch")
+        if errors:
+            show_validation_errors(errors)
+            return
+
+    with portfolio_tab:
+        if st.button("Refresh market data"):
+            daily_history.clear()
+            intraday_quote.clear()
+
+    starts = {}
+    for trade in trades:
+        starts.setdefault(trade.ticker, trade.day)
+        if trade.currency == "USD":
+            starts.setdefault(FX_TICKER, trade.day)
+
+    with upload_tab, st.spinner("Loading Yahoo Finance history…"):
+        histories = {}
+        market_errors = []
+        for ticker, start in starts.items():
+            try:
+                histories[ticker] = daily_history(ticker, start)
+            except ValueError as error:
+                market_errors.append(str(error))
+        if market_errors:
+            for error in market_errors:
+                st.error(error)
+            for tab in (portfolio_tab, performance_tab):
+                tab.warning("Market history is unavailable for part of this CSV. Check the ticker symbols or refresh market data.")
+            return
+        closes = {ticker: frame["Close"] for ticker, frame in histories.items() if ticker != FX_TICKER}
+        fx = histories[FX_TICKER]["Close"] if FX_TICKER in histories else None
+        splits = {
+            ticker: frame["Stock Splits"].loc[frame["Stock Splits"] > 0]
+            for ticker, frame in histories.items()
+            if "Stock Splits" in frame and ticker != FX_TICKER
+        } if not adjusted else {}
+        try:
+            ledger = build_ledger(trades, fx, splits)
+        except ValueError as error:
+            show_validation_errors([str(error)])
+            return
+        st.success(f"Validated {len(trades):,} transactions across {len(closes)} tickers.")
+
+    with portfolio_tab, st.spinner("Loading latest quotes…"):
+        current_value = show_portfolio(ledger, histories)
+    with performance_tab:
+        show_performance(ledger, closes, fx, current_value, today)
+
+
+if __name__ == "__main__":
+    main()
