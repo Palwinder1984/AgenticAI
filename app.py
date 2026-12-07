@@ -1,3 +1,4 @@
+from base64 import b64encode
 from csv import Error as CsvError
 from datetime import datetime
 from pathlib import Path
@@ -8,10 +9,62 @@ import plotly.express as px
 import streamlit as st
 
 from market import daily_history, intraday_quote, latest_quote
-from portfolio import EPSILON, FX_TICKER, build_ledger, read_transactions, value_history, xirr
+from portfolio import COLUMNS, EPSILON, FX_TICKER, build_ledger, read_transactions, value_history, xirr
 
 
 SAMPLE = Path(__file__).with_name("sample_transactions.csv")
+ASSETS = Path(__file__).with_name("assets")
+PALETTE = ["#5741b5", "#8b75d6", "#287783", "#d68c60", "#8073a5", "#4574ad", "#bc618b",
+           "#479c8c", "#a2824f", "#3a4f84", "#7860a8", "#a0a5cb", "#bc7885"]
+
+
+def show_header():
+    st.html(ASSETS / "dashboard.css")
+    photo = ASSETS / "sydney-harbour.png"
+    image = ""
+    if photo.is_file():
+        encoded = b64encode(photo.read_bytes()).decode("ascii")
+        image = f'<img src="data:image/png;base64,{encoded}" alt="">'
+    st.html(f"""
+        <header class="portfolio-hero">
+            {image}
+            <div>
+                <h1>Stock portfolio<br>analyzer</h1>
+                <p>US and ASX holdings in Australian dollars</p>
+            </div>
+        </header>
+    """)
+
+
+def show_upload_form():
+    sample = SAMPLE.read_bytes() if SAMPLE.is_file() else None
+    with st.container(key="upload-panel"):
+        form, guide = st.columns([3, 2], gap="medium")
+        with form.container(key="upload-card", border=True):
+            st.subheader("Upload transactions")
+            upload = st.file_uploader(
+                "Transactions CSV", type=["csv"], label_visibility="collapsed",
+                help="Upload a UTF-8 CSV to analyze your own trades.",
+            )
+            adjusted = False
+            if upload is not None:
+                adjusted = st.checkbox(
+                    "Quantities and prices are already split-adjusted",
+                    help="Leave unchecked for original broker fills.",
+                    key=f"split-adjusted-{upload.file_id}",
+                )
+            if upload is None and sample is not None:
+                st.caption("The sample portfolio is loaded by default.")
+        with guide.container(key="format-card", border=True):
+            st.subheader("CSV format")
+            st.caption("The first row must include these seven column names.")
+            st.markdown(" · ".join(f"`{column}`" for column in COLUMNS))
+            if sample is not None:
+                st.download_button(
+                    "Download sample CSV", data=sample, file_name=SAMPLE.name,
+                    mime="text/csv", icon=":material/download:", on_click="ignore",
+                )
+    return upload, upload is None or adjusted
 
 
 def money(value):
@@ -47,11 +100,17 @@ def show_portfolio(ledger, histories):
     positions = pd.DataFrame(rows).sort_values("Market value (AUD)", ascending=False)
     total = float(positions["Market value (AUD)"].sum())
     st.metric("Current portfolio value", money(total))
-    allocation = px.pie(positions, names="Ticker", values="Market value (AUD)", hole=0.45)
+    allocation = px.pie(positions, names="Ticker", values="Market value (AUD)", hole=0.64,
+                        color_discrete_sequence=PALETTE)
     allocation.update_traces(hovertemplate="%{label}<br>A$%{value:,.2f}<br>%{percent}<extra></extra>")
-    allocation.update_layout(margin=dict(t=10, b=10, l=10, r=10), height=330)
-    st.subheader("Current allocation")
-    st.plotly_chart(allocation, width="stretch")
+    allocation.update_layout(
+        margin=dict(t=8, b=12, l=10, r=10), height=340,
+        legend=dict(orientation="h", y=-0.03, x=0.5, xanchor="center"),
+    )
+    allocation.update_traces(textinfo="none")
+    with st.container(key="allocation-card", border=True):
+        st.subheader("Current allocation")
+        st.plotly_chart(allocation, width="stretch")
     st.subheader("Open positions")
     formats = {
         column: st.column_config.NumberColumn(format="A$ %.2f")
@@ -79,15 +138,18 @@ def show_performance(ledger, closes, fx, current_value, today):
     if rate is None:
         st.caption("XIRR requires dated cash flows with a single identifiable annualised return.")
 
-    st.subheader("Portfolio value over time")
     history = value_history(ledger, closes, fx)
     if history.isna().any():
         st.warning("Some days have gaps because a held stock or the FX rate had no available price yet.")
     chart = px.line(history.rename_axis("Date").reset_index(), x="Date", y=history.name)
     chart.update_traces(connectgaps=False, hovertemplate="%{x|%d %b %Y}<br>A$%{y:,.2f}<extra></extra>")
+    chart.update_traces(line=dict(color=PALETTE[0], width=2.5))
     chart.update_yaxes(tickprefix="A$")
+    chart.update_xaxes(title=None)
     chart.update_layout(margin=dict(t=10, r=10), height=385)
-    st.plotly_chart(chart, width="stretch")
+    with st.container(key="history-card", border=True):
+        st.subheader("Portfolio value over time")
+        st.plotly_chart(chart, width="stretch")
     st.caption("The chart shows holdings at daily market prices. Current value uses the latest available quotes. Cash balances and dividends are excluded.")
 
 
@@ -101,22 +163,13 @@ def show_validation_errors(errors):
 
 def main():
     st.set_page_config(page_title="Stock Portfolio Analyzer", page_icon="📈", layout="wide")
-    st.title("Stock Portfolio Analyzer")
-    st.caption("US and ASX holdings in Australian dollars")
+    show_header()
     today = datetime.now(ZoneInfo("Australia/Sydney")).date()
     upload_tab, portfolio_tab, performance_tab = st.tabs(["Upload", "Portfolio", "Performance"])
 
     with upload_tab:
-        upload = st.file_uploader("Transactions CSV", type=["csv"])
+        upload, adjusted = show_upload_form()
         name = upload.name if upload is not None else SAMPLE.name
-        st.caption(f"Loaded {name}")
-        adjusted = True
-        if upload is not None:
-            adjusted = st.checkbox(
-                "Quantities and prices are already split-adjusted",
-                help="Leave unchecked for original broker fills. Enable for files based on split-adjusted Yahoo Finance closes and share quantities.",
-                key=f"split-adjusted-{upload.file_id}",
-            )
         try:
             content = upload.getvalue() if upload is not None else SAMPLE.read_bytes()
             raw, trades, errors = read_transactions(content, today)
@@ -126,7 +179,12 @@ def main():
         except CsvError as error:
             st.error(f"Malformed CSV. {error}")
             return
-        st.dataframe(raw, hide_index=True, width="stretch")
+        st.subheader("Transaction preview")
+        st.caption(f"{name} · {len(raw):,} rows")
+        st.dataframe(
+            raw, hide_index=True, width="stretch", height="auto",
+            column_config={column: column.capitalize() for column in COLUMNS},
+        )
         if errors:
             show_validation_errors(errors)
             return
