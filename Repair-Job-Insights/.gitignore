@@ -1,0 +1,9 @@
+.venv/
+.venv-tools/
+.uv-cache/
+.uv-python/
+__pycache__/
+.pytest_cache/
+.streamlit/secrets.toml
+*.csv
+!sample_repair_jobs.csv

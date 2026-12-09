@@ -1,0 +1,18 @@
+[project]
+name = "repair-job-insights"
+version = "0.1.0"
+description = "A dashboard for computer repair jobs"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2,<4",
+    "plotly>=6,<7",
+    "streamlit>=1.67,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

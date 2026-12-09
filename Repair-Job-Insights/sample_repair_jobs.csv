@@ -1,0 +1,421 @@
+job_id,received_date,completed_date,status,job_type,device_brand,technician,channel,suburb,invoice_amount_aud,warranty_claim,customer_rating
+JOB-10001,2025-07-01,2025-07-05,Completed,Hardware upgrade (SSD/RAM),Dell,Jordan,Email,Ringwood,260,No,
+JOB-10002,2025-07-02,2025-07-11,Completed,Data recovery,HP,Sam,Email,Bayswater,532,No,4
+JOB-10003,2025-07-05,2025-07-07,Completed,Hardware upgrade (SSD/RAM),HP,Alex,Email,Doncaster,196,No,2
+JOB-10004,2025-07-05,2025-07-11,Completed,Screen replacement,Acer,Mei,Onsite,Mitcham,293,Yes,3
+JOB-10005,2025-07-12,2025-07-25,Completed,Water damage,Acer,Mei,Onsite,Box Hill,396,No,1
+JOB-10006,2025-07-13,2025-07-14,Completed,Virus/Malware removal,Acer,Jordan,Phone,Blackburn,168,No,5
+JOB-10007,2025-07-15,2025-07-16,Completed,Printer setup,HP,Mei,Email,Box Hill,121,No,
+JOB-10008,2025-07-15,2025-07-16,Completed,OS reinstall,HP,Jordan,Onsite,Box Hill,159,Yes,4
+JOB-10009,2025-07-16,2025-07-16,Cancelled,Data recovery,Apple,Priya,Email,Croydon,0,No,
+JOB-10010,2025-07-18,2025-07-20,Completed,Printer setup,Lenovo,Jordan,Walk-in,Blackburn,122,Yes,4
+JOB-10011,2025-07-19,2025-07-23,Completed,Printer setup,Asus,Sam,Walk-in,Mitcham,131,No,
+JOB-10012,2025-07-19,2025-07-22,Completed,Hardware upgrade (SSD/RAM),HP,Alex,Phone,Ringwood,211,No,4
+JOB-10013,2025-07-19,2025-07-21,Completed,Printer setup,Microsoft Surface,Jordan,Email,Bayswater,100,No,1
+JOB-10014,2025-07-20,2025-08-01,Completed,OS reinstall,Apple,Sam,Email,Ringwood,187,No,1
+JOB-10015,2025-07-20,2025-07-23,Completed,Virus/Malware removal,Microsoft Surface,Priya,Website,Ringwood,159,No,5
+JOB-10016,2025-07-22,2025-07-23,Completed,Network/WiFi setup,HP,Jordan,Onsite,Mitcham,158,No,4
+JOB-10017,2025-07-24,2025-07-29,Completed,Network/WiFi setup,Dell,Sam,Phone,Croydon,129,No,3
+JOB-10018,2025-07-24,2025-07-25,Completed,Printer setup,Dell,Jordan,Email,Nunawading,111,No,
+JOB-10019,2025-07-27,2025-07-29,Completed,OS reinstall,Apple,Alex,Email,Lilydale,189,No,4
+JOB-10020,2025-07-28,2025-07-30,Completed,Printer setup,HP,Priya,Email,Box Hill,110,No,5
+JOB-10021,2025-07-29,2025-08-01,Cancelled,Printer setup,Asus,Priya,Website,Ringwood,0,Yes,
+JOB-10022,2025-07-29,2025-08-08,Completed,Water damage,Microsoft Surface,Alex,Website,Croydon,323,No,3
+JOB-10023,2025-07-29,2025-07-30,Completed,Virus/Malware removal,Lenovo,Mei,Onsite,Bayswater,175,No,3
+JOB-10024,2025-07-29,2025-08-06,Completed,Screen replacement,Asus,Jordan,Email,Blackburn,360,No,
+JOB-10025,2025-07-30,2025-08-04,Completed,Laptop not powering on,HP,Mei,Phone,Blackburn,331,No,4
+JOB-10026,2025-08-07,2025-08-09,Completed,Network/WiFi setup,Apple,Sam,Phone,Ringwood,155,No,4
+JOB-10027,2025-08-08,2025-08-13,Completed,Water damage,Asus,Sam,Website,Heathmont,335,No,4
+JOB-10028,2025-08-10,2025-08-12,Completed,OS reinstall,Asus,Mei,Phone,Bayswater,187,Yes,
+JOB-10029,2025-08-10,2025-08-11,Completed,Virus/Malware removal,Asus,Alex,Website,Ringwood,196,No,3
+JOB-10030,2025-08-13,2025-08-15,Completed,Network/WiFi setup,Apple,Priya,Walk-in,Nunawading,115,No,
+JOB-10031,2025-08-14,2025-08-16,Completed,OS reinstall,Asus,Jordan,Website,Box Hill,215,No,
+JOB-10032,2025-08-17,2025-08-17,Cancelled,Printer setup,Apple,Jordan,Walk-in,Ringwood,0,No,
+JOB-10033,2025-08-19,2025-08-25,Completed,Screen replacement,HP,Sam,Onsite,Croydon,349,Yes,4
+JOB-10034,2025-08-20,2025-08-21,Completed,OS reinstall,Apple,Jordan,Phone,Ringwood,234,No,3
+JOB-10035,2025-08-21,2025-08-26,Completed,Hardware upgrade (SSD/RAM),Dell,Sam,Website,Mitcham,272,No,
+JOB-10036,2025-08-23,2025-09-07,Completed,Screen replacement,HP,Priya,Phone,Croydon,373,No,2
+JOB-10037,2025-08-25,2025-08-26,Completed,Printer setup,Acer,Jordan,Walk-in,Doncaster,118,No,5
+JOB-10038,2025-08-25,2025-08-27,Completed,Slow computer tune-up,Lenovo,Priya,Onsite,Box Hill,131,No,
+JOB-10039,2025-08-28,2025-08-30,Completed,Network/WiFi setup,Apple,Alex,Phone,Blackburn,174,No,
+JOB-10040,2025-08-28,2025-08-30,Completed,Virus/Malware removal,HP,Priya,Email,Nunawading,188,No,
+JOB-10041,2025-08-29,2025-08-31,Completed,Printer setup,Lenovo,Alex,Phone,Ringwood,119,No,2
+JOB-10042,2025-08-30,2025-08-31,Completed,Hardware upgrade (SSD/RAM),HP,Alex,Phone,Ringwood,231,No,5
+JOB-10043,2025-08-30,2025-09-13,Completed,Water damage,Apple,Jordan,Email,Bayswater,324,No,5
+JOB-10044,2025-08-31,2025-09-04,Completed,Hardware upgrade (SSD/RAM),Microsoft Surface,Mei,Email,Box Hill,231,No,
+JOB-10045,2025-09-01,2025-09-02,Completed,Network/WiFi setup,Apple,Priya,Phone,Mitcham,163,Yes,5
+JOB-10046,2025-09-01,2025-09-06,Completed,Water damage,Lenovo,Alex,Email,Mitcham,458,No,3
+JOB-10047,2025-09-02,2025-09-05,Completed,Screen replacement,Asus,Sam,Website,Croydon,252,No,4
+JOB-10048,2025-09-02,2025-09-05,Completed,Slow computer tune-up,Apple,Priya,Phone,Heathmont,161,No,
+JOB-10049,2025-09-02,2025-09-03,Completed,Network/WiFi setup,Asus,Priya,Walk-in,Lilydale,156,No,2
+JOB-10050,2025-09-03,2025-09-05,Completed,Slow computer tune-up,Asus,Jordan,Website,Mitcham,135,Yes,4
+JOB-10051,2025-09-03,2025-09-05,Completed,Slow computer tune-up,Apple,Mei,Website,Croydon,150,Yes,
+JOB-10052,2025-09-04,2025-09-12,Completed,Laptop not powering on,Acer,Mei,Email,Nunawading,217,Yes,3
+JOB-10053,2025-09-05,2025-09-14,Completed,Water damage,Dell,Alex,Phone,Blackburn,470,No,5
+JOB-10054,2025-09-07,2025-09-30,Completed,Data recovery,Microsoft Surface,Mei,Website,Mitcham,371,No,2
+JOB-10055,2025-09-07,2025-09-08,Cancelled,Printer setup,Apple,Sam,Phone,Doncaster,0,No,
+JOB-10056,2025-09-09,2025-09-10,Completed,Network/WiFi setup,Apple,Alex,Onsite,Nunawading,113,No,5
+JOB-10057,2025-09-10,2025-09-16,Completed,Screen replacement,Lenovo,Sam,Walk-in,Blackburn,299,No,
+JOB-10058,2025-09-11,2025-09-14,Completed,Slow computer tune-up,Acer,Mei,Email,Ringwood,163,No,5
+JOB-10059,2025-09-11,2025-09-12,Completed,OS reinstall,Dell,Jordan,Onsite,Ringwood,232,Yes,
+JOB-10060,2025-09-13,2025-09-16,Completed,Virus/Malware removal,Dell,Mei,Email,Heathmont,143,No,5
+JOB-10061,2025-09-13,2025-09-24,Completed,Data recovery,Apple,Jordan,Email,Ringwood,466,Yes,5
+JOB-10062,2025-09-13,2025-09-21,Completed,Water damage,HP,Mei,Walk-in,Ringwood,425,No,
+JOB-10063,2025-09-13,2025-09-14,Cancelled,Network/WiFi setup,Dell,Alex,Website,Box Hill,0,No,
+JOB-10064,2025-09-13,2025-09-26,Completed,Water damage,Acer,Mei,Website,Nunawading,349,Yes,
+JOB-10065,2025-09-18,2025-09-30,Completed,Network/WiFi setup,HP,Priya,Walk-in,Lilydale,116,No,
+JOB-10066,2025-09-21,2025-09-22,Completed,Hardware upgrade (SSD/RAM),HP,Mei,Onsite,Ringwood,219,No,5
+JOB-10067,2025-09-21,2025-09-25,Completed,OS reinstall,Microsoft Surface,Sam,Onsite,Blackburn,182,No,
+JOB-10068,2025-09-22,2025-10-09,Completed,Water damage,Apple,Jordan,Onsite,Heathmont,337,Yes,4
+JOB-10069,2025-09-23,2025-10-10,Completed,Data recovery,Acer,Sam,Walk-in,Croydon,345,No,
+JOB-10070,2025-09-24,2025-09-30,Completed,Screen replacement,Apple,Mei,Walk-in,Box Hill,255,No,5
+JOB-10071,2025-09-25,2025-10-04,Completed,Screen replacement,Lenovo,Sam,Email,Bayswater,260,No,2
+JOB-10072,2025-09-25,2025-10-03,Completed,Laptop not powering on,Acer,Sam,Walk-in,Bayswater,287,Yes,4
+JOB-10073,2025-09-25,2025-10-20,Completed,Water damage,Microsoft Surface,Alex,Email,Mitcham,334,No,1
+JOB-10074,2025-09-26,2025-10-02,Completed,Water damage,Apple,Alex,Onsite,Lilydale,313,No,5
+JOB-10075,2025-09-27,2025-10-05,Completed,Water damage,Acer,Sam,Walk-in,Blackburn,337,No,
+JOB-10076,2025-09-27,2025-10-20,Completed,Water damage,Acer,Sam,Walk-in,Lilydale,366,No,1
+JOB-10077,2025-09-29,2025-10-03,Completed,Hardware upgrade (SSD/RAM),Asus,Jordan,Onsite,Ringwood,255,No,3
+JOB-10078,2025-09-30,2025-10-10,Completed,Laptop not powering on,Asus,Mei,Phone,Mitcham,233,No,5
+JOB-10079,2025-10-01,2025-10-04,Completed,OS reinstall,Lenovo,Mei,Onsite,Nunawading,166,No,
+JOB-10080,2025-10-02,2025-10-04,Completed,OS reinstall,Dell,Alex,Phone,Doncaster,211,No,
+JOB-10081,2025-10-03,2025-10-06,Completed,Network/WiFi setup,Microsoft Surface,Sam,Website,Box Hill,140,No,
+JOB-10082,2025-10-04,2025-10-15,Completed,Hardware upgrade (SSD/RAM),Microsoft Surface,Mei,Website,Heathmont,187,No,
+JOB-10083,2025-10-05,2025-10-06,Completed,Network/WiFi setup,HP,Priya,Website,Box Hill,139,No,5
+JOB-10084,2025-10-05,2025-10-12,Completed,Data recovery,Acer,Mei,Email,Ringwood,443,No,5
+JOB-10085,2025-10-08,2025-10-15,Completed,Printer setup,Lenovo,Priya,Walk-in,Heathmont,131,No,
+JOB-10086,2025-10-09,2025-10-14,Completed,OS reinstall,Acer,Sam,Phone,Bayswater,237,No,
+JOB-10087,2025-10-12,2025-10-19,Completed,Screen replacement,HP,Alex,Website,Bayswater,301,No,
+JOB-10088,2025-10-13,2025-10-26,Completed,Laptop not powering on,Microsoft Surface,Jordan,Website,Blackburn,277,No,
+JOB-10089,2025-10-13,2025-10-17,Completed,Data recovery,Acer,Mei,Website,Blackburn,502,No,
+JOB-10090,2025-10-13,2025-10-27,Completed,Water damage,Apple,Sam,Phone,Blackburn,362,Yes,
+JOB-10091,2025-10-14,2025-10-20,Completed,Hardware upgrade (SSD/RAM),Lenovo,Sam,Phone,Doncaster,254,No,
+JOB-10092,2025-10-14,2025-10-15,Completed,Virus/Malware removal,Dell,Priya,Walk-in,Doncaster,152,No,5
+JOB-10093,2025-10-15,2025-10-21,Completed,Screen replacement,Apple,Priya,Onsite,Mitcham,296,No,
+JOB-10094,2025-10-16,2025-10-17,Completed,Slow computer tune-up,Microsoft Surface,Priya,Website,Croydon,133,No,
+JOB-10095,2025-10-17,2025-10-21,Completed,Hardware upgrade (SSD/RAM),Apple,Jordan,Phone,Blackburn,193,No,3
+JOB-10096,2025-10-17,2025-10-28,Completed,Slow computer tune-up,Apple,Jordan,Email,Bayswater,153,No,
+JOB-10097,2025-10-21,2025-10-24,Completed,Screen replacement,HP,Alex,Onsite,Blackburn,344,No,4
+JOB-10098,2025-10-21,2025-10-24,Completed,Data recovery,Microsoft Surface,Sam,Phone,Doncaster,412,No,4
+JOB-10099,2025-10-24,2025-10-28,Completed,Network/WiFi setup,Asus,Sam,Email,Box Hill,136,No,2
+JOB-10100,2025-10-27,2025-10-31,Completed,Screen replacement,Acer,Priya,Onsite,Bayswater,337,No,2
+JOB-10101,2025-10-28,2025-10-30,Completed,Virus/Malware removal,Microsoft Surface,Alex,Onsite,Nunawading,195,No,5
+JOB-10102,2025-10-29,2025-11-01,Cancelled,Slow computer tune-up,Acer,Priya,Phone,Croydon,0,No,
+JOB-10103,2025-10-29,2025-11-01,Completed,Virus/Malware removal,Lenovo,Sam,Phone,Bayswater,169,Yes,
+JOB-10104,2025-10-31,2025-11-02,Completed,Virus/Malware removal,Microsoft Surface,Jordan,Website,Heathmont,130,No,
+JOB-10105,2025-11-01,2025-11-12,Completed,Network/WiFi setup,Apple,Mei,Onsite,Croydon,170,No,3
+JOB-10106,2025-11-02,2025-11-02,Cancelled,Printer setup,Microsoft Surface,Jordan,Walk-in,Box Hill,0,No,
+JOB-10107,2025-11-02,2025-11-18,Completed,Data recovery,Dell,Priya,Walk-in,Doncaster,412,No,4
+JOB-10108,2025-11-03,2025-11-05,Completed,Printer setup,Acer,Alex,Onsite,Croydon,85,No,
+JOB-10109,2025-11-03,2025-11-05,Completed,Hardware upgrade (SSD/RAM),Acer,Mei,Phone,Mitcham,226,No,4
+JOB-10110,2025-11-04,2025-11-08,Completed,Screen replacement,Microsoft Surface,Jordan,Onsite,Lilydale,358,No,4
+JOB-10111,2025-11-06,2025-11-09,Completed,Virus/Malware removal,Microsoft Surface,Mei,Email,Heathmont,128,No,
+JOB-10112,2025-11-08,2025-11-10,Completed,OS reinstall,Lenovo,Mei,Email,Doncaster,173,No,5
+JOB-10113,2025-11-10,2025-11-11,Completed,Slow computer tune-up,Microsoft Surface,Mei,Website,Lilydale,186,No,4
+JOB-10114,2025-11-10,2025-11-21,Completed,Water damage,HP,Priya,Website,Blackburn,423,No,4
+JOB-10115,2025-11-10,2025-11-11,Completed,Hardware upgrade (SSD/RAM),Asus,Mei,Onsite,Doncaster,274,No,4
+JOB-10116,2025-11-10,2025-11-18,Completed,Water damage,Asus,Priya,Onsite,Lilydale,313,No,4
+JOB-10117,2025-11-11,2025-11-16,Completed,Water damage,Lenovo,Sam,Onsite,Ringwood,378,No,
+JOB-10118,2025-11-12,2025-11-27,Completed,Water damage,Lenovo,Priya,Email,Bayswater,448,No,5
+JOB-10119,2025-11-12,2025-11-14,Completed,Printer setup,HP,Sam,Onsite,Lilydale,103,No,
+JOB-10120,2025-11-14,2025-11-16,Completed,Printer setup,Lenovo,Mei,Onsite,Box Hill,130,No,3
+JOB-10121,2025-11-18,2025-11-28,Completed,Water damage,Lenovo,Sam,Email,Ringwood,335,No,
+JOB-10122,2025-11-18,2025-11-19,Completed,Virus/Malware removal,Dell,Alex,Email,Heathmont,150,No,
+JOB-10123,2025-11-18,2025-11-23,Completed,Screen replacement,Dell,Jordan,Phone,Ringwood,315,No,
+JOB-10124,2025-11-20,2025-11-21,Completed,OS reinstall,Apple,Alex,Walk-in,Bayswater,230,No,3
+JOB-10125,2025-11-21,2025-11-26,Completed,Screen replacement,Dell,Priya,Walk-in,Mitcham,336,No,
+JOB-10126,2025-11-22,2025-11-30,Completed,Water damage,Microsoft Surface,Sam,Email,Lilydale,324,No,
+JOB-10127,2025-11-24,2025-12-08,Completed,Hardware upgrade (SSD/RAM),Microsoft Surface,Jordan,Phone,Nunawading,293,No,
+JOB-10128,2025-11-25,2025-11-29,Completed,Hardware upgrade (SSD/RAM),Lenovo,Sam,Website,Mitcham,295,Yes,3
+JOB-10129,2025-11-25,2025-11-27,Completed,Hardware upgrade (SSD/RAM),HP,Jordan,Onsite,Doncaster,223,No,
+JOB-10130,2025-11-27,2025-11-29,Completed,Network/WiFi setup,Dell,Sam,Onsite,Croydon,121,No,5
+JOB-10131,2025-11-27,2025-11-30,Completed,Slow computer tune-up,Asus,Priya,Email,Box Hill,161,Yes,5
+JOB-10132,2025-11-28,2025-12-07,Completed,Water damage,Apple,Mei,Walk-in,Ringwood,355,No,5
+JOB-10133,2025-11-30,2025-12-01,Completed,Printer setup,Lenovo,Priya,Onsite,Heathmont,125,No,3
+JOB-10134,2025-11-30,2025-12-10,Completed,Laptop not powering on,Microsoft Surface,Alex,Website,Heathmont,242,No,5
+JOB-10135,2025-12-01,2025-12-03,Completed,Virus/Malware removal,HP,Jordan,Phone,Heathmont,166,No,1
+JOB-10136,2025-12-02,2025-12-06,Completed,Screen replacement,HP,Alex,Onsite,Heathmont,347,No,
+JOB-10137,2025-12-02,2025-12-05,Completed,OS reinstall,Apple,Alex,Onsite,Nunawading,156,No,
+JOB-10138,2025-12-02,2025-12-04,Completed,Screen replacement,Asus,Mei,Website,Bayswater,370,No,
+JOB-10139,2025-12-02,2025-12-05,Completed,Virus/Malware removal,Microsoft Surface,Mei,Email,Lilydale,166,No,5
+JOB-10140,2025-12-02,2025-12-10,Completed,Laptop not powering on,Lenovo,Jordan,Phone,Bayswater,218,No,5
+JOB-10141,2025-12-03,2025-12-10,Completed,Virus/Malware removal,Apple,Alex,Website,Blackburn,142,No,2
+JOB-10142,2025-12-03,2025-12-04,Completed,Virus/Malware removal,Lenovo,Mei,Walk-in,Nunawading,167,Yes,5
+JOB-10143,2025-12-06,2025-12-08,Completed,OS reinstall,Lenovo,Sam,Walk-in,Blackburn,205,No,4
+JOB-10144,2025-12-07,2025-12-17,Completed,Data recovery,Lenovo,Jordan,Website,Heathmont,394,No,5
+JOB-10145,2025-12-10,2025-12-13,Completed,OS reinstall,HP,Jordan,Phone,Lilydale,179,No,5
+JOB-10146,2025-12-13,2025-12-24,Completed,Water damage,Lenovo,Alex,Website,Doncaster,325,No,4
+JOB-10147,2025-12-13,2025-12-18,Completed,OS reinstall,Asus,Priya,Website,Blackburn,206,No,4
+JOB-10148,2025-12-13,2025-12-19,Completed,Screen replacement,Microsoft Surface,Jordan,Email,Nunawading,297,No,5
+JOB-10149,2025-12-14,2025-12-16,Completed,Printer setup,Apple,Jordan,Website,Heathmont,84,No,5
+JOB-10150,2025-12-14,2025-12-15,Completed,Hardware upgrade (SSD/RAM),Asus,Jordan,Website,Lilydale,225,Yes,4
+JOB-10151,2025-12-16,2025-12-18,Completed,Printer setup,HP,Mei,Email,Lilydale,91,No,5
+JOB-10152,2025-12-18,2025-12-19,Completed,Slow computer tune-up,Lenovo,Jordan,Onsite,Blackburn,185,No,
+JOB-10153,2025-12-19,2026-01-03,Completed,Water damage,HP,Mei,Onsite,Lilydale,424,No,4
+JOB-10154,2025-12-20,2025-12-29,Completed,Virus/Malware removal,Dell,Alex,Phone,Bayswater,164,No,5
+JOB-10155,2025-12-22,2025-12-24,Completed,Printer setup,Lenovo,Priya,Onsite,Mitcham,102,No,
+JOB-10156,2025-12-24,2025-12-27,Completed,Hardware upgrade (SSD/RAM),Dell,Priya,Website,Mitcham,276,Yes,
+JOB-10157,2025-12-28,2025-12-28,Cancelled,Slow computer tune-up,Lenovo,Jordan,Onsite,Ringwood,0,No,
+JOB-10158,2025-12-30,2025-12-31,Completed,Network/WiFi setup,Asus,Priya,Onsite,Mitcham,159,No,5
+JOB-10159,2025-12-30,2025-12-31,Completed,Network/WiFi setup,Asus,Alex,Website,Ringwood,121,No,5
+JOB-10160,2026-01-01,2026-01-05,Completed,Slow computer tune-up,Asus,Sam,Walk-in,Lilydale,137,No,
+JOB-10161,2026-01-02,2026-01-10,Completed,Slow computer tune-up,Dell,Jordan,Phone,Ringwood,185,No,4
+JOB-10162,2026-01-02,2026-01-06,Completed,Slow computer tune-up,Dell,Sam,Website,Heathmont,185,No,5
+JOB-10163,2026-01-02,2026-01-06,Completed,Hardware upgrade (SSD/RAM),Lenovo,Alex,Website,Mitcham,213,Yes,
+JOB-10164,2026-01-03,2026-01-10,Completed,Hardware upgrade (SSD/RAM),Lenovo,Sam,Onsite,Box Hill,257,No,3
+JOB-10165,2026-01-04,2026-01-06,Completed,Printer setup,Dell,Alex,Walk-in,Box Hill,85,No,4
+JOB-10166,2026-01-04,2026-01-25,Completed,Data recovery,Apple,Priya,Onsite,Box Hill,414,No,2
+JOB-10167,2026-01-09,2026-01-10,Completed,Printer setup,Asus,Mei,Onsite,Box Hill,113,No,4
+JOB-10168,2026-01-11,2026-01-12,Cancelled,Screen replacement,Lenovo,Jordan,Walk-in,Bayswater,0,No,
+JOB-10169,2026-01-12,2026-01-28,Completed,Data recovery,Lenovo,Mei,Phone,Bayswater,378,No,1
+JOB-10170,2026-01-12,2026-01-14,Cancelled,Network/WiFi setup,Apple,Sam,Walk-in,Blackburn,0,No,
+JOB-10171,2026-01-15,2026-01-17,Completed,Network/WiFi setup,Acer,Priya,Walk-in,Bayswater,127,Yes,4
+JOB-10172,2026-01-16,2026-01-30,Completed,Data recovery,Microsoft Surface,Mei,Phone,Heathmont,466,No,
+JOB-10173,2026-01-16,2026-01-23,Completed,Water damage,Microsoft Surface,Alex,Onsite,Heathmont,430,No,5
+JOB-10174,2026-01-17,2026-01-28,Completed,OS reinstall,Acer,Priya,Website,Heathmont,183,No,3
+JOB-10175,2026-01-18,2026-01-19,Completed,Hardware upgrade (SSD/RAM),Acer,Jordan,Website,Nunawading,262,Yes,5
+JOB-10176,2026-01-20,2026-01-22,Completed,OS reinstall,Lenovo,Jordan,Phone,Nunawading,156,No,5
+JOB-10177,2026-01-21,2026-01-24,Completed,OS reinstall,Lenovo,Priya,Phone,Mitcham,189,No,
+JOB-10178,2026-01-21,2026-01-23,Completed,Printer setup,Lenovo,Alex,Phone,Mitcham,106,No,4
+JOB-10179,2026-01-21,2026-01-23,Completed,OS reinstall,Apple,Mei,Website,Box Hill,236,No,3
+JOB-10180,2026-01-23,2026-01-24,Completed,Hardware upgrade (SSD/RAM),Acer,Alex,Email,Blackburn,217,No,
+JOB-10181,2026-01-24,2026-01-27,Cancelled,Data recovery,HP,Alex,Email,Heathmont,0,No,
+JOB-10182,2026-01-26,2026-01-28,Completed,Printer setup,Asus,Alex,Email,Box Hill,89,Yes,
+JOB-10183,2026-01-27,2026-01-30,Completed,Virus/Malware removal,Dell,Sam,Walk-in,Doncaster,174,No,5
+JOB-10184,2026-01-27,2026-02-05,Completed,Laptop not powering on,Dell,Sam,Walk-in,Ringwood,280,No,5
+JOB-10185,2026-01-27,2026-01-28,Completed,Network/WiFi setup,Asus,Jordan,Walk-in,Mitcham,120,No,
+JOB-10186,2026-01-29,2026-02-08,Completed,Data recovery,Asus,Jordan,Onsite,Bayswater,383,No,2
+JOB-10187,2026-01-30,2026-02-15,Completed,Screen replacement,Dell,Sam,Website,Doncaster,342,Yes,5
+JOB-10188,2026-02-02,2026-02-05,Completed,Slow computer tune-up,Acer,Jordan,Phone,Bayswater,141,No,5
+JOB-10189,2026-02-03,2026-02-06,Completed,Slow computer tune-up,Dell,Sam,Email,Lilydale,147,No,5
+JOB-10190,2026-02-03,2026-02-04,Completed,Virus/Malware removal,Lenovo,Alex,Onsite,Box Hill,170,No,5
+JOB-10191,2026-02-05,2026-02-12,Completed,Network/WiFi setup,HP,Priya,Phone,Nunawading,117,No,2
+JOB-10192,2026-02-06,2026-02-07,Completed,Printer setup,HP,Mei,Website,Croydon,90,No,5
+JOB-10193,2026-02-09,2026-02-20,Completed,Data recovery,Dell,Mei,Onsite,Blackburn,505,No,3
+JOB-10194,2026-02-10,2026-02-18,Completed,Data recovery,Lenovo,Alex,Walk-in,Mitcham,342,No,4
+JOB-10195,2026-02-11,2026-02-17,Completed,Screen replacement,Microsoft Surface,Mei,Email,Ringwood,351,No,4
+JOB-10196,2026-02-12,2026-02-14,Cancelled,Screen replacement,HP,Jordan,Email,Nunawading,0,No,
+JOB-10197,2026-02-13,2026-02-22,Completed,Slow computer tune-up,HP,Sam,Walk-in,Blackburn,149,No,3
+JOB-10198,2026-02-14,2026-02-16,Completed,Hardware upgrade (SSD/RAM),Acer,Jordan,Email,Blackburn,251,Yes,
+JOB-10199,2026-02-14,2026-02-18,Completed,Laptop not powering on,Microsoft Surface,Alex,Onsite,Bayswater,216,No,
+JOB-10200,2026-02-14,2026-03-08,Completed,Data recovery,Asus,Sam,Walk-in,Box Hill,401,No,
+JOB-10201,2026-02-15,2026-02-24,Completed,Laptop not powering on,Dell,Jordan,Walk-in,Box Hill,251,No,4
+JOB-10202,2026-02-18,2026-02-22,Completed,Slow computer tune-up,Asus,Sam,Onsite,Nunawading,153,No,
+JOB-10203,2026-02-18,2026-03-08,Completed,Data recovery,Microsoft Surface,Jordan,Phone,Mitcham,466,No,2
+JOB-10204,2026-02-20,2026-02-26,Completed,Hardware upgrade (SSD/RAM),Microsoft Surface,Sam,Website,Nunawading,263,No,5
+JOB-10205,2026-02-21,2026-02-22,Completed,OS reinstall,Apple,Priya,Onsite,Doncaster,232,No,4
+JOB-10206,2026-02-22,2026-02-25,Completed,Slow computer tune-up,Lenovo,Sam,Onsite,Lilydale,131,No,5
+JOB-10207,2026-02-23,2026-03-03,Completed,Laptop not powering on,Microsoft Surface,Jordan,Phone,Doncaster,233,No,4
+JOB-10208,2026-02-24,2026-03-07,Completed,Virus/Malware removal,Dell,Priya,Walk-in,Mitcham,148,No,1
+JOB-10209,2026-03-02,2026-03-04,Cancelled,Screen replacement,Asus,Priya,Walk-in,Lilydale,0,No,
+JOB-10210,2026-03-03,2026-03-05,Completed,OS reinstall,Apple,Jordan,Walk-in,Croydon,213,No,2
+JOB-10211,2026-03-04,2026-03-16,Completed,Laptop not powering on,Lenovo,Sam,Walk-in,Bayswater,215,No,4
+JOB-10212,2026-03-04,2026-03-13,Completed,Laptop not powering on,Microsoft Surface,Priya,Email,Bayswater,307,No,
+JOB-10213,2026-03-04,2026-03-07,Completed,Slow computer tune-up,Microsoft Surface,Priya,Email,Nunawading,136,No,5
+JOB-10214,2026-03-07,2026-03-09,Completed,Printer setup,Microsoft Surface,Priya,Email,Mitcham,112,No,
+JOB-10215,2026-03-09,2026-03-11,Completed,OS reinstall,Microsoft Surface,Alex,Phone,Doncaster,163,No,4
+JOB-10216,2026-03-11,2026-03-12,Cancelled,Laptop not powering on,Apple,Mei,Website,Box Hill,0,No,
+JOB-10217,2026-03-11,2026-03-19,Completed,Laptop not powering on,Acer,Alex,Website,Lilydale,303,Yes,
+JOB-10218,2026-03-12,2026-03-12,Cancelled,Slow computer tune-up,Lenovo,Priya,Website,Box Hill,0,No,
+JOB-10219,2026-03-12,2026-03-17,Completed,OS reinstall,Microsoft Surface,Sam,Email,Mitcham,203,No,
+JOB-10220,2026-03-14,2026-03-15,Completed,Hardware upgrade (SSD/RAM),Asus,Priya,Walk-in,Box Hill,261,No,4
+JOB-10221,2026-03-15,2026-03-17,Completed,Laptop not powering on,Microsoft Surface,Priya,Walk-in,Mitcham,229,No,5
+JOB-10222,2026-03-16,2026-03-17,Completed,Virus/Malware removal,Acer,Mei,Website,Croydon,134,No,
+JOB-10223,2026-03-17,2026-03-19,Completed,Network/WiFi setup,Asus,Mei,Onsite,Box Hill,161,No,2
+JOB-10224,2026-03-22,2026-04-06,Completed,Screen replacement,Apple,Alex,Walk-in,Mitcham,263,No,2
+JOB-10225,2026-03-23,2026-03-28,Completed,Water damage,Dell,Mei,Phone,Croydon,383,No,4
+JOB-10226,2026-03-23,2026-03-26,Completed,Data recovery,HP,Priya,Email,Ringwood,421,No,4
+JOB-10227,2026-03-23,2026-04-02,Completed,Water damage,Microsoft Surface,Sam,Website,Bayswater,391,No,3
+JOB-10228,2026-03-24,2026-03-25,Completed,Virus/Malware removal,HP,Mei,Onsite,Ringwood,200,No,5
+JOB-10229,2026-03-25,2026-03-27,Completed,Virus/Malware removal,Acer,Jordan,Website,Nunawading,150,No,1
+JOB-10230,2026-03-26,2026-04-04,Completed,Water damage,Lenovo,Sam,Walk-in,Nunawading,388,No,5
+JOB-10231,2026-03-27,2026-04-01,Completed,Slow computer tune-up,Microsoft Surface,Sam,Onsite,Lilydale,188,No,
+JOB-10232,2026-03-28,2026-04-02,Completed,Water damage,Microsoft Surface,Priya,Walk-in,Lilydale,412,No,
+JOB-10233,2026-03-29,2026-03-30,Completed,Network/WiFi setup,Apple,Jordan,Walk-in,Doncaster,133,No,4
+JOB-10234,2026-03-29,2026-03-30,Completed,Printer setup,Asus,Priya,Phone,Heathmont,92,No,4
+JOB-10235,2026-04-01,2026-04-09,Completed,Laptop not powering on,Acer,Alex,Onsite,Doncaster,219,No,
+JOB-10236,2026-04-02,2026-04-04,Completed,Hardware upgrade (SSD/RAM),Dell,Alex,Website,Doncaster,240,No,
+JOB-10237,2026-04-03,2026-04-05,Completed,Laptop not powering on,Microsoft Surface,Sam,Email,Lilydale,248,No,5
+JOB-10238,2026-04-03,2026-04-04,Completed,Slow computer tune-up,Microsoft Surface,Mei,Website,Bayswater,164,No,2
+JOB-10239,2026-04-04,2026-04-06,Completed,Network/WiFi setup,Apple,Alex,Website,Mitcham,139,No,5
+JOB-10240,2026-04-05,2026-04-07,Completed,Printer setup,Acer,Priya,Email,Nunawading,104,No,
+JOB-10241,2026-04-10,2026-04-18,Completed,Network/WiFi setup,Dell,Alex,Onsite,Blackburn,111,Yes,4
+JOB-10242,2026-04-10,2026-04-13,Completed,OS reinstall,Microsoft Surface,Mei,Walk-in,Mitcham,190,No,5
+JOB-10243,2026-04-11,2026-04-14,Completed,OS reinstall,Microsoft Surface,Mei,Email,Nunawading,176,No,4
+JOB-10244,2026-04-12,2026-04-13,Completed,Network/WiFi setup,Dell,Jordan,Phone,Ringwood,165,No,
+JOB-10245,2026-04-12,2026-04-23,Completed,Laptop not powering on,Lenovo,Sam,Walk-in,Nunawading,326,Yes,1
+JOB-10246,2026-04-13,2026-04-21,Completed,Slow computer tune-up,Apple,Jordan,Website,Blackburn,168,No,3
+JOB-10247,2026-04-15,2026-04-16,Completed,OS reinstall,HP,Alex,Onsite,Mitcham,231,No,4
+JOB-10248,2026-04-18,2026-04-20,Completed,Hardware upgrade (SSD/RAM),Dell,Priya,Walk-in,Ringwood,264,No,4
+JOB-10249,2026-04-21,2026-04-25,Completed,Hardware upgrade (SSD/RAM),Apple,Alex,Email,Box Hill,201,No,
+JOB-10250,2026-04-21,2026-05-03,Completed,Laptop not powering on,Dell,Sam,Website,Ringwood,238,No,4
+JOB-10251,2026-04-23,2026-05-13,Completed,Data recovery,Microsoft Surface,Priya,Email,Croydon,475,No,
+JOB-10252,2026-04-23,2026-04-29,Completed,OS reinstall,HP,Sam,Phone,Blackburn,219,No,5
+JOB-10253,2026-04-26,2026-04-28,Completed,Hardware upgrade (SSD/RAM),HP,Sam,Email,Box Hill,219,No,3
+JOB-10254,2026-04-29,2026-04-30,Completed,Hardware upgrade (SSD/RAM),Microsoft Surface,Jordan,Email,Croydon,222,No,3
+JOB-10255,2026-05-02,2026-05-03,Completed,Printer setup,Asus,Priya,Onsite,Croydon,107,No,
+JOB-10256,2026-05-03,2026-05-20,Completed,Data recovery,Acer,Sam,Website,Doncaster,357,No,
+JOB-10257,2026-05-04,2026-05-06,Completed,Screen replacement,Apple,Priya,Phone,Mitcham,323,No,
+JOB-10258,2026-05-07,2026-05-13,Completed,Virus/Malware removal,Asus,Sam,Onsite,Box Hill,200,No,4
+JOB-10259,2026-05-09,2026-05-10,Completed,Virus/Malware removal,Dell,Mei,Phone,Doncaster,182,No,
+JOB-10260,2026-05-12,2026-05-14,Completed,Network/WiFi setup,Asus,Sam,Onsite,Ringwood,147,No,
+JOB-10261,2026-05-12,2026-05-18,Completed,Screen replacement,Lenovo,Alex,Email,Croydon,357,No,
+JOB-10262,2026-05-14,2026-05-15,Cancelled,Printer setup,Dell,Jordan,Onsite,Mitcham,0,No,
+JOB-10263,2026-05-16,2026-05-20,Completed,Laptop not powering on,Microsoft Surface,Sam,Email,Croydon,310,No,4
+JOB-10264,2026-05-16,2026-05-22,Completed,Screen replacement,Apple,Sam,Website,Mitcham,349,No,3
+JOB-10265,2026-05-18,2026-05-19,Completed,Hardware upgrade (SSD/RAM),Acer,Jordan,Onsite,Nunawading,256,No,4
+JOB-10266,2026-05-18,2026-05-20,Completed,Screen replacement,Asus,Priya,Walk-in,Bayswater,331,No,5
+JOB-10267,2026-05-20,2026-05-22,Completed,Network/WiFi setup,Microsoft Surface,Alex,Website,Doncaster,153,Yes,5
+JOB-10268,2026-05-23,2026-05-24,Completed,Printer setup,Asus,Jordan,Phone,Croydon,99,No,
+JOB-10269,2026-05-23,2026-05-25,Completed,Printer setup,HP,Sam,Phone,Ringwood,106,No,5
+JOB-10270,2026-05-28,2026-06-06,Completed,Data recovery,Lenovo,Priya,Website,Lilydale,502,No,5
+JOB-10271,2026-05-30,2026-06-14,Completed,Water damage,Dell,Priya,Website,Heathmont,298,No,3
+JOB-10272,2026-05-30,2026-06-02,Completed,Hardware upgrade (SSD/RAM),Asus,Priya,Email,Blackburn,284,No,2
+JOB-10273,2026-05-30,2026-06-02,Completed,Hardware upgrade (SSD/RAM),Acer,Mei,Walk-in,Ringwood,193,No,4
+JOB-10274,2026-05-31,2026-06-06,Completed,Screen replacement,Lenovo,Mei,Website,Mitcham,351,Yes,2
+JOB-10275,2026-06-03,2026-06-05,Completed,Hardware upgrade (SSD/RAM),Dell,Jordan,Email,Nunawading,251,Yes,5
+JOB-10276,2026-06-05,2026-06-14,Completed,Water damage,Dell,Jordan,Onsite,Blackburn,420,No,4
+JOB-10277,2026-06-06,2026-06-14,Completed,Water damage,Acer,Mei,Email,Ringwood,307,No,4
+JOB-10278,2026-06-11,2026-06-15,Completed,Network/WiFi setup,Apple,Sam,Walk-in,Doncaster,140,No,5
+JOB-10279,2026-06-12,2026-06-20,Completed,Laptop not powering on,Acer,Sam,Phone,Lilydale,325,Yes,5
+JOB-10280,2026-06-13,2026-06-17,Completed,Hardware upgrade (SSD/RAM),Lenovo,Alex,Walk-in,Doncaster,226,No,4
+JOB-10281,2026-06-13,2026-06-16,Completed,Virus/Malware removal,Asus,Sam,Walk-in,Heathmont,145,No,
+JOB-10282,2026-06-14,2026-06-15,Completed,Network/WiFi setup,Apple,Priya,Email,Bayswater,151,No,5
+JOB-10283,2026-06-14,2026-06-21,Completed,Laptop not powering on,Dell,Mei,Email,Croydon,263,No,4
+JOB-10284,2026-06-16,2026-06-28,Completed,Screen replacement,Acer,Mei,Phone,Mitcham,277,No,4
+JOB-10285,2026-06-16,2026-06-19,Completed,OS reinstall,Dell,Alex,Website,Heathmont,226,No,5
+JOB-10286,2026-06-16,2026-06-22,Completed,Screen replacement,Acer,Mei,Onsite,Croydon,278,No,
+JOB-10287,2026-06-17,2026-06-18,Cancelled,Water damage,Apple,Priya,Email,Nunawading,0,Yes,
+JOB-10288,2026-06-18,2026-06-29,Completed,Printer setup,Asus,Alex,Onsite,Box Hill,99,No,5
+JOB-10289,2026-06-18,2026-06-20,Completed,OS reinstall,HP,Priya,Email,Croydon,155,No,4
+JOB-10290,2026-06-21,2026-06-23,Completed,Network/WiFi setup,Lenovo,Priya,Onsite,Lilydale,167,No,
+JOB-10291,2026-06-21,2026-06-22,Completed,Hardware upgrade (SSD/RAM),Lenovo,Jordan,Onsite,Box Hill,261,No,4
+JOB-10292,2026-06-21,2026-06-22,Cancelled,Data recovery,Microsoft Surface,Mei,Phone,Doncaster,0,No,
+JOB-10293,2026-06-21,2026-06-22,Completed,Hardware upgrade (SSD/RAM),Acer,Alex,Onsite,Doncaster,232,No,5
+JOB-10294,2026-06-23,2026-07-05,Completed,Data recovery,Acer,Alex,Website,Croydon,477,No,1
+JOB-10295,2026-06-24,2026-07-02,Completed,Data recovery,Dell,Alex,Walk-in,Nunawading,498,No,5
+JOB-10296,2026-06-24,2026-07-03,Completed,Water damage,Microsoft Surface,Alex,Onsite,Bayswater,330,No,
+JOB-10297,2026-06-28,2026-06-29,Completed,Network/WiFi setup,HP,Priya,Walk-in,Croydon,117,No,4
+JOB-10298,2026-06-29,2026-07-02,Completed,Virus/Malware removal,Dell,Sam,Walk-in,Box Hill,193,No,5
+JOB-10299,2026-06-30,2026-07-08,Completed,Laptop not powering on,Acer,Mei,Website,Croydon,329,No,5
+JOB-10300,2026-06-30,2026-07-02,Completed,Virus/Malware removal,Apple,Jordan,Onsite,Bayswater,162,Yes,
+JOB-10301,2026-07-01,2026-07-08,Completed,OS reinstall,HP,Alex,Walk-in,Blackburn,233,Yes,
+JOB-10302,2026-07-03,2026-07-04,Completed,OS reinstall,Dell,Mei,Website,Ringwood,234,No,
+JOB-10303,2026-07-06,2026-07-18,Completed,Screen replacement,Microsoft Surface,Mei,Website,Ringwood,320,Yes,
+JOB-10304,2026-07-06,2026-07-09,Completed,Virus/Malware removal,Acer,Mei,Walk-in,Nunawading,172,No,4
+JOB-10305,2026-07-08,2026-07-10,Completed,Printer setup,Acer,Alex,Phone,Bayswater,109,No,4
+JOB-10306,2026-07-08,2026-07-09,Completed,Slow computer tune-up,HP,Alex,Email,Doncaster,135,No,5
+JOB-10307,2026-07-09,2026-07-09,Cancelled,Hardware upgrade (SSD/RAM),HP,Priya,Walk-in,Heathmont,0,No,
+JOB-10308,2026-07-10,2026-07-12,Completed,Network/WiFi setup,Acer,Alex,Phone,Bayswater,164,No,2
+JOB-10309,2026-07-10,2026-07-11,Completed,Virus/Malware removal,HP,Jordan,Email,Bayswater,137,No,5
+JOB-10310,2026-07-10,2026-07-11,Completed,Printer setup,Dell,Mei,Walk-in,Bayswater,133,No,4
+JOB-10311,2026-07-11,2026-07-16,Completed,Laptop not powering on,Asus,Sam,Phone,Croydon,308,Yes,5
+JOB-10312,2026-07-14,2026-07-22,Completed,Laptop not powering on,Asus,Alex,Walk-in,Nunawading,332,No,
+JOB-10313,2026-07-17,2026-07-18,Completed,Network/WiFi setup,Dell,Sam,Onsite,Blackburn,137,No,
+JOB-10314,2026-07-21,2026-08-04,Completed,Data recovery,Microsoft Surface,Priya,Phone,Doncaster,531,No,
+JOB-10315,2026-07-25,2026-07-26,Completed,Slow computer tune-up,HP,Jordan,Walk-in,Lilydale,123,Yes,
+JOB-10316,2026-07-29,2026-08-02,Completed,Water damage,Acer,Jordan,Phone,Blackburn,314,No,4
+JOB-10317,2026-07-31,2026-08-05,Completed,Screen replacement,Dell,Alex,Email,Lilydale,359,No,
+JOB-10318,2026-08-02,2026-08-07,Completed,Virus/Malware removal,HP,Priya,Phone,Blackburn,176,No,2
+JOB-10319,2026-08-05,2026-08-07,Completed,Virus/Malware removal,Lenovo,Mei,Phone,Lilydale,131,No,
+JOB-10320,2026-08-06,2026-08-11,Completed,Data recovery,Microsoft Surface,Priya,Phone,Doncaster,361,No,
+JOB-10321,2026-08-06,2026-08-07,Completed,Virus/Malware removal,HP,Jordan,Walk-in,Croydon,145,No,4
+JOB-10322,2026-08-07,2026-08-12,Completed,Laptop not powering on,Apple,Jordan,Walk-in,Blackburn,225,No,4
+JOB-10323,2026-08-08,2026-08-22,Completed,Data recovery,Asus,Sam,Phone,Blackburn,387,No,2
+JOB-10324,2026-08-09,2026-08-12,Completed,Slow computer tune-up,Asus,Alex,Phone,Nunawading,148,No,
+JOB-10325,2026-08-10,2026-08-18,Completed,OS reinstall,Apple,Jordan,Email,Croydon,193,No,1
+JOB-10326,2026-08-11,2026-08-24,Completed,Laptop not powering on,HP,Jordan,Website,Ringwood,275,No,4
+JOB-10327,2026-08-12,2026-08-15,Completed,OS reinstall,Microsoft Surface,Sam,Email,Mitcham,232,No,2
+JOB-10328,2026-08-12,2026-08-15,Completed,Virus/Malware removal,Dell,Jordan,Email,Lilydale,129,No,3
+JOB-10329,2026-08-12,2026-08-22,Completed,Screen replacement,Lenovo,Alex,Onsite,Blackburn,316,No,
+JOB-10330,2026-08-13,2026-08-16,Completed,OS reinstall,Microsoft Surface,Jordan,Email,Ringwood,242,No,4
+JOB-10331,2026-08-15,2026-08-23,Completed,Laptop not powering on,Asus,Mei,Email,Heathmont,232,No,1
+JOB-10332,2026-08-15,2026-08-27,Completed,Water damage,Asus,Sam,Phone,Heathmont,344,No,5
+JOB-10333,2026-08-16,2026-08-17,Completed,Virus/Malware removal,Acer,Alex,Phone,Mitcham,160,No,5
+JOB-10334,2026-08-16,2026-08-29,Completed,Hardware upgrade (SSD/RAM),Microsoft Surface,Alex,Phone,Mitcham,285,No,
+JOB-10335,2026-08-18,2026-08-27,Completed,Water damage,Asus,Jordan,Onsite,Box Hill,411,No,5
+JOB-10336,2026-08-19,2026-08-22,Completed,Slow computer tune-up,Microsoft Surface,Sam,Walk-in,Ringwood,185,No,
+JOB-10337,2026-08-20,2026-08-21,Completed,Printer setup,Dell,Jordan,Website,Lilydale,118,No,5
+JOB-10338,2026-08-30,2026-09-07,Completed,OS reinstall,Acer,Mei,Email,Bayswater,238,No,2
+JOB-10339,2026-08-31,2026-09-01,Cancelled,Laptop not powering on,Apple,Sam,Onsite,Bayswater,0,No,
+JOB-10340,2026-09-01,2026-09-06,Completed,Printer setup,Microsoft Surface,Sam,Phone,Bayswater,124,No,4
+JOB-10341,2026-09-02,2026-09-06,Completed,Hardware upgrade (SSD/RAM),Apple,Sam,Onsite,Ringwood,204,No,
+JOB-10342,2026-09-02,2026-09-05,Completed,Virus/Malware removal,Acer,Alex,Phone,Ringwood,127,No,
+JOB-10343,2026-09-03,2026-09-16,Completed,Data recovery,Lenovo,Alex,Walk-in,Nunawading,533,No,
+JOB-10344,2026-09-03,2026-09-07,Completed,Hardware upgrade (SSD/RAM),HP,Sam,Onsite,Ringwood,215,No,
+JOB-10345,2026-09-03,2026-09-08,Completed,Hardware upgrade (SSD/RAM),Microsoft Surface,Sam,Phone,Bayswater,252,No,4
+JOB-10346,2026-09-04,2026-09-05,Completed,Virus/Malware removal,Acer,Jordan,Website,Blackburn,170,No,
+JOB-10347,2026-09-05,2026-09-18,Completed,OS reinstall,Microsoft Surface,Mei,Website,Box Hill,153,No,2
+JOB-10348,2026-09-05,2026-09-05,Cancelled,Water damage,Dell,Alex,Onsite,Doncaster,0,No,
+JOB-10349,2026-09-06,2026-09-09,Completed,Printer setup,Acer,Sam,Email,Bayswater,87,No,3
+JOB-10350,2026-09-08,2026-09-09,Completed,Hardware upgrade (SSD/RAM),Dell,Alex,Phone,Blackburn,222,Yes,
+JOB-10351,2026-09-09,2026-09-12,Completed,Laptop not powering on,HP,Jordan,Onsite,Bayswater,308,No,
+JOB-10352,2026-09-11,2026-09-15,Completed,Screen replacement,Lenovo,Jordan,Onsite,Blackburn,315,No,5
+JOB-10353,2026-09-12,2026-09-24,Completed,Laptop not powering on,Asus,Alex,Phone,Croydon,246,No,
+JOB-10354,2026-09-14,2026-09-18,Completed,Slow computer tune-up,Acer,Sam,Walk-in,Ringwood,128,No,4
+JOB-10355,2026-09-15,2026-09-30,Completed,Data recovery,Apple,Mei,Website,Lilydale,420,No,
+JOB-10356,2026-09-16,2026-09-18,Completed,OS reinstall,Apple,Alex,Phone,Mitcham,218,No,5
+JOB-10357,2026-09-18,2026-09-22,Completed,Hardware upgrade (SSD/RAM),Asus,Priya,Email,Box Hill,286,Yes,5
+JOB-10358,2026-09-18,2026-09-28,Completed,Water damage,Dell,Mei,Website,Ringwood,327,No,4
+JOB-10359,2026-09-18,2026-09-18,Cancelled,OS reinstall,Lenovo,Mei,Phone,Lilydale,0,No,
+JOB-10360,2026-09-24,2026-09-27,Completed,Hardware upgrade (SSD/RAM),Acer,Jordan,Website,Heathmont,198,No,
+JOB-10361,2026-09-25,2026-09-28,Completed,OS reinstall,Microsoft Surface,Priya,Email,Mitcham,175,No,4
+JOB-10362,2026-09-25,2026-09-28,Completed,Laptop not powering on,HP,Sam,Onsite,Blackburn,331,No,4
+JOB-10363,2026-09-26,2026-09-30,Completed,Printer setup,Microsoft Surface,Sam,Walk-in,Box Hill,89,No,1
+JOB-10364,2026-09-27,2026-09-28,Completed,Slow computer tune-up,Apple,Priya,Email,Heathmont,163,No,4
+JOB-10365,2026-09-30,2026-10-06,Completed,Laptop not powering on,HP,Mei,Website,Blackburn,286,No,5
+JOB-10366,2026-09-30,2026-10-01,Completed,OS reinstall,HP,Alex,Phone,Bayswater,203,No,5
+JOB-10367,2026-10-01,2026-10-17,Completed,Data recovery,Acer,Priya,Walk-in,Bayswater,527,No,2
+JOB-10368,2026-10-01,2026-10-04,Completed,Hardware upgrade (SSD/RAM),Apple,Jordan,Onsite,Mitcham,241,No,3
+JOB-10369,2026-10-02,2026-10-25,Completed,Water damage,Asus,Alex,Phone,Nunawading,333,No,
+JOB-10370,2026-10-03,2026-10-14,Completed,Data recovery,Lenovo,Alex,Phone,Bayswater,459,No,
+JOB-10371,2026-10-03,2026-10-08,Completed,Printer setup,Asus,Sam,Phone,Box Hill,96,No,
+JOB-10372,2026-10-07,2026-10-10,Completed,OS reinstall,Microsoft Surface,Jordan,Website,Nunawading,216,Yes,
+JOB-10373,2026-10-07,2026-10-09,Completed,Virus/Malware removal,Asus,Mei,Email,Bayswater,137,No,5
+JOB-10374,2026-10-08,2026-10-12,Completed,OS reinstall,HP,Sam,Phone,Box Hill,167,No,
+JOB-10375,2026-10-08,2026-10-14,Completed,Screen replacement,Lenovo,Jordan,Website,Nunawading,357,No,4
+JOB-10376,2026-10-11,2026-10-14,Completed,Slow computer tune-up,Lenovo,Priya,Website,Lilydale,167,No,4
+JOB-10377,2026-10-11,2026-10-12,Completed,Network/WiFi setup,Acer,Alex,Website,Bayswater,157,No,5
+JOB-10378,2026-10-13,2026-10-24,Completed,Data recovery,Asus,Priya,Phone,Lilydale,474,No,4
+JOB-10379,2026-10-13,2026-10-31,Completed,Data recovery,Asus,Alex,Walk-in,Lilydale,500,No,2
+JOB-10380,2026-10-16,2026-11-01,Completed,Laptop not powering on,Microsoft Surface,Jordan,Website,Croydon,282,No,1
+JOB-10381,2026-10-18,2026-10-24,Completed,Water damage,Dell,Sam,Phone,Ringwood,417,No,
+JOB-10382,2026-10-20,2026-11-03,Completed,Data recovery,Asus,Alex,Onsite,Croydon,483,No,5
+JOB-10383,2026-10-20,2026-10-29,Completed,Data recovery,Dell,Jordan,Email,Ringwood,465,No,3
+JOB-10384,2026-10-21,2026-11-02,Completed,Data recovery,Asus,Priya,Email,Box Hill,371,No,
+JOB-10385,2026-10-22,2026-10-24,Completed,Network/WiFi setup,Dell,Jordan,Phone,Mitcham,173,No,5
+JOB-10386,2026-10-25,2026-10-27,Completed,Laptop not powering on,Apple,Jordan,Walk-in,Heathmont,322,No,
+JOB-10387,2026-10-27,2026-10-28,Completed,Network/WiFi setup,Microsoft Surface,Jordan,Onsite,Ringwood,134,No,1
+JOB-10388,2026-10-28,2026-11-05,Completed,Laptop not powering on,Asus,Mei,Onsite,Mitcham,294,No,4
+JOB-10389,2026-10-29,2026-10-30,Completed,Network/WiFi setup,Microsoft Surface,Mei,Onsite,Doncaster,174,No,4
+JOB-10390,2026-10-29,2026-11-02,Completed,Laptop not powering on,Apple,Sam,Walk-in,Heathmont,315,No,
+JOB-10391,2026-10-29,2026-11-02,Completed,Hardware upgrade (SSD/RAM),Asus,Alex,Website,Blackburn,201,No,5
+JOB-10392,2026-10-30,2026-11-01,Cancelled,Hardware upgrade (SSD/RAM),Dell,Alex,Walk-in,Doncaster,0,No,
+JOB-10393,2026-11-02,2026-11-07,Completed,Laptop not powering on,Acer,Mei,Email,Bayswater,292,No,
+JOB-10394,2026-11-02,2026-11-08,Completed,Printer setup,Lenovo,Sam,Website,Box Hill,127,No,5
+JOB-10395,2026-11-03,2026-11-06,Completed,Water damage,Asus,Alex,Website,Croydon,435,No,4
+JOB-10396,2026-11-03,2026-11-07,Completed,Laptop not powering on,Dell,Priya,Website,Box Hill,244,No,
+JOB-10397,2026-11-04,2026-11-05,Completed,Virus/Malware removal,HP,Alex,Website,Blackburn,166,No,4
+JOB-10398,2026-11-06,2026-11-09,Completed,Virus/Malware removal,Acer,Jordan,Walk-in,Nunawading,198,No,3
+JOB-10399,2026-11-07,2026-11-14,Completed,Data recovery,Lenovo,Sam,Walk-in,Lilydale,438,No,4
+JOB-10400,2026-11-07,2026-11-13,Completed,Screen replacement,Apple,Sam,Walk-in,Doncaster,271,No,4
+JOB-10401,2026-11-08,2026-11-15,Completed,Laptop not powering on,Dell,Mei,Onsite,Box Hill,294,No,
+JOB-10402,2026-11-09,2026-11-09,Cancelled,OS reinstall,Dell,Jordan,Onsite,Nunawading,0,No,
+JOB-10403,2026-11-11,2026-11-21,Completed,OS reinstall,HP,Alex,Website,Croydon,213,No,1
+JOB-10404,2026-11-12,2026-11-14,Completed,Laptop not powering on,Microsoft Surface,Mei,Phone,Croydon,234,No,5
+JOB-10405,2026-11-13,2026-11-17,Completed,Screen replacement,Microsoft Surface,Jordan,Website,Croydon,346,No,
+JOB-10406,2026-11-17,2026-11-19,Completed,Hardware upgrade (SSD/RAM),Dell,Alex,Email,Lilydale,295,No,5
+JOB-10407,2026-11-18,2026-11-25,Completed,Laptop not powering on,Dell,Priya,Email,Nunawading,230,No,5
+JOB-10408,2026-11-19,2026-11-25,Completed,Screen replacement,Dell,Mei,Phone,Ringwood,351,No,
+JOB-10409,2026-11-19,2026-11-24,Completed,Laptop not powering on,Acer,Mei,Walk-in,Blackburn,253,No,4
+JOB-10410,2026-11-19,2026-11-20,Completed,OS reinstall,Acer,Priya,Walk-in,Bayswater,160,No,3
+JOB-10411,2026-11-21,2026-11-27,Completed,Screen replacement,HP,Priya,Onsite,Bayswater,271,No,5
+JOB-10412,2026-11-21,2026-11-22,Completed,Slow computer tune-up,Asus,Alex,Phone,Nunawading,121,No,
+JOB-10413,2026-11-21,2026-11-24,Completed,OS reinstall,Dell,Jordan,Website,Croydon,233,No,
+JOB-10414,2026-11-25,,Awaiting parts,Screen replacement,Apple,Sam,Website,Bayswater,278,Yes,
+JOB-10415,2026-11-26,,Awaiting parts,Screen replacement,HP,Sam,Website,Heathmont,282,No,
+JOB-10416,2026-11-26,2026-11-27,Completed,Hardware upgrade (SSD/RAM),Acer,Priya,Walk-in,Mitcham,239,No,
+JOB-10417,2026-11-27,2026-11-30,Completed,Virus/Malware removal,Acer,Alex,Email,Lilydale,145,No,
+JOB-10418,2026-11-30,,Awaiting parts,Laptop not powering on,Dell,Priya,Walk-in,Nunawading,234,No,
+JOB-10419,2026-11-30,,Awaiting parts,OS reinstall,Dell,Alex,Walk-in,Mitcham,160,Yes,
+JOB-10420,2026-12-01,,Awaiting parts,Laptop not powering on,Acer,Mei,Onsite,Nunawading,332,No,

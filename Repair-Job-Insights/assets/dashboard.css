@@ -1,0 +1,114 @@
+/* Scope layout overrides to the dashboard's keyed containers. */
+.stMainBlockContainer {
+    max-width: 1440px;
+    padding-top: 4rem;
+}
+
+.st-key-dashboard_intro {
+    background: linear-gradient(115deg, #102D41, #0A514F);
+    border-radius: 1.15rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    margin-bottom: 0.75rem;
+}
+
+.st-key-dashboard_intro h1 {
+    color: #fff;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    padding: 0;
+}
+
+.st-key-dashboard_intro p {
+    color: #D4ECEB;
+    font-size: 0.98rem;
+    margin: 0;
+}
+
+.stTabs [role="tablist"] {
+    gap: clamp(0.55rem, 2vw, 1.5rem);
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.stTabs [role="tab"] {
+    flex: 0 0 auto;
+    min-height: 44px;
+}
+
+.st-key-kpi_grid [data-testid="stHorizontalBlock"] {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.st-key-kpi_grid [data-testid="stColumn"],
+.st-key-turnaround_pair [data-testid="stColumn"],
+.st-key-rating_pair [data-testid="stColumn"] {
+    width: 100%;
+    min-width: 0;
+}
+
+.st-key-kpi_grid [data-testid="stMetric"] {
+    height: 100%;
+    padding: 0.8rem 0.9rem;
+    background: #fff;
+    border: 1px solid #DCE6ED;
+    border-top: 3px solid #087F75;
+    border-radius: 0.75rem;
+}
+
+.st-key-kpi_grid [data-testid="stMetricLabel"] p {
+    font-size: 0.83rem;
+    font-weight: 600;
+}
+
+.st-key-kpi_grid [data-testid="stMetricValue"] {
+    font-size: clamp(1.1rem, 1.65vw, 1.6rem);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+.st-key-wip_strip {
+    background: #E6F3EF;
+    border-left: 3px solid #087F75;
+    border-radius: 0.5rem;
+    padding: 0.2rem 0.75rem;
+    width: fit-content;
+    max-width: 100%;
+}
+
+/* Container queries account for the width taken up by the sidebar. */
+.st-key-kpi_grid, .st-key-turnaround_pair, .st-key-rating_pair {
+    container-type: inline-size;
+}
+
+@container (max-width: 1050px) {
+    .st-key-kpi_grid [data-testid="stHorizontalBlock"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@container (max-width: 570px) {
+    .st-key-kpi_grid [data-testid="stHorizontalBlock"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .st-key-turnaround_pair [data-testid="stHorizontalBlock"],
+    .st-key-rating_pair [data-testid="stHorizontalBlock"] {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@container (max-width: 290px) {
+    .st-key-kpi_grid [data-testid="stHorizontalBlock"] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .stMainBlockContainer {
+        padding-inline: 0.85rem;
+    }
+}
