@@ -1,5 +1,13 @@
 # Stock Portfolio Analyzer
 
+## Planning before implementation
+
+We started by agreeing on the CSV schema, the three dashboard tabs, and the meaning of an AUD portfolio. We chose historical FX for past trades and daily valuations, current FX for open positions, moving weighted-average cost, and holdings-only performance. Those decisions determined which Yahoo Finance series to request and how to calculate realised gains, total return, and XIRR.
+
+The implementation plan was to validate the CSV first, build the AUD transaction ledger next, then connect it to the Portfolio and Performance tabs. Verification paired a hand-calculated USD/AUD example with an app run against the bundled sample. The [Mermaid architecture diagram](../system-design/architecture.md) maps those decisions to the code, and [AGENTS.md](../AGENTS.md) records how to plan and verify future changes.
+
+## Run locally
+
 Run from this folder with [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```sh
