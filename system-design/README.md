@@ -12,4 +12,4 @@ The [Mermaid architecture diagram](architecture.md) shows the app's modules, dat
 | Use moving weighted-average cost | Keep realised and unrealised gains consistent with the displayed average cost. |
 | Measure a holdings-only portfolio | Show holdings value and calculate XIRR from purchases, net sale proceeds, and terminal holdings value. Cash balances and dividends are excluded. |
 
-See the [project README](../Stock-Portfolio-App/README.md#planning-before-implementation) for the planning sequence and [AGENTS.md](../AGENTS.md) for how to plan and verify future changes.
+See the [project README](../Week-ONE/Stock-Portfolio-App/README.md#planning-before-implementation) for the planning sequence and [AGENTS.md](../AGENTS.md) for how to plan and verify future changes.
