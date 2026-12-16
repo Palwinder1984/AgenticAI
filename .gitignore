@@ -8,3 +8,19 @@ __pycache__/
 .env
 **/.env
 .ipynb_checkpoints/
+
+# Old per-project envs moved aside (safe to delete)
+_to_delete/
+
+# ---- Never publish keys / credentials (safety net) ----
+Keys/
+**/Keys/
+*key*.txt
+*Key*.txt
+*KEY*.txt
+*secret*
+*credentials*
+*.pem
+*.pfx
+.env.*
+!.env.example

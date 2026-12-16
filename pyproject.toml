@@ -1,0 +1,39 @@
+# ----------------------------------------------------------------------
+# Agentic-AI-Apps: ONE shared environment for every course project.
+#
+#   uv sync --all-packages      → installs every member's packages into ./.venv
+#   ⚠ NEVER run plain `uv sync` (inside a project folder or here): it removes every
+#     OTHER project's packages from the shared .venv. Fix: `uv sync --all-packages` again.
+#   uv run <cmd>                → safe anywhere (e.g. uv run streamlit run app.py)
+#   uv add <pkg> --package <member-name>   → add a package to one project
+#
+# Each member folder keeps its own pyproject.toml (its dependency list),
+# but there is only ONE .venv, ONE uv.lock and ONE .env here at the root.
+# ----------------------------------------------------------------------
+[project]
+name = "agentic-ai-apps"
+version = "0.1.0"
+description = "Mastering Agentic AI course workspace (shared environment)"
+requires-python = ">=3.12,<3.14"
+dependencies = []
+
+[tool.uv]
+package = false
+# Security floors (copied from LangChain-Essentials; uv reads them only at the workspace root).
+constraint-dependencies = [
+    "pyjwt>=2.12.0",
+    "pygments>=2.20.0",
+    "gitpython>=3.1.47",
+]
+
+[tool.uv.workspace]
+# LangChain-Essentials is NOT a member: it pins langsmith<0.15, which clashes with
+# langchain>=1.6 used below. It keeps its own .venv (run `uv sync` inside that folder).
+members = [
+    "Week-ONE/LangChain",
+    "Week-ONE/Repair-Job-Insights",
+    "Week-ONE/Stock-Portfolio-App",
+    "Playground",
+    "Week-TWO/rag-engine",
+    "Week-TWO/Session1",
+]

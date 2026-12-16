@@ -7,7 +7,7 @@ A Streamlit dashboard for exploring repair shop workload, turnaround, revenue an
 From this folder, with [uv](https://docs.astral.sh/uv/) installed:
 
 ```powershell
-uv sync
+uv sync --all-packages   # shared workspace: run from the Agentic-AI-Apps root; never plain `uv sync`
 uv run streamlit run app.py
 ```
 

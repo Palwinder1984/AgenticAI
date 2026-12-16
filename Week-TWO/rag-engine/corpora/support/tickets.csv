@@ -1,0 +1,151 @@
+ticket_id,date,channel,device,category,language,problem,resolution,price_aud,status,turnaround_days
+T-0001,2025-07-04,onsite,HP Pavilion 15,Windows/software,en,"Cannot log in, password not accepted",Repaired Windows install and cleared corrupted update files. Data intact.,149,resolved,5
+T-0002,2025-07-12,onsite,Dell Inspiron 15,Liquid damage,en,Laptop not working after rain,Liquid damage assessment. Cleaned corrosion from board; keyboard replaced. Device working but customer advised of reduced warranty on liquid-damaged devices.,229,resolved,2
+T-0003,2025-07-28,website,Motorola G60,Battery,en,Phone battery drains by lunchtime,Replaced battery. Battery health now 100 percent.,89,resolved,1
+T-0004,2025-08-01,phone,Small business office,Email setup,en,Move business email to Microsoft 365,"Configured Microsoft 365 mailboxes, migrated old emails, set up phones for 4 users.",299,resolved,4
+T-0005,2025-08-10,email,Dell Inspiron 15,Overheating,en,Fan making grinding noise and laptop overheating again after previous clean,Fan bearing worn. Replaced cooling fan with genuine part. Tested 1 hour under load with no shutdowns.,149,resolved,4
+T-0006,2025-08-12,email,Apple MacBook Pro 13,Upgrade,en,Want RAM upgrade for video editing,"Installed upgrade, cloned system and tested performance.",179,resolved,9
+T-0007,2025-08-15,walk-in,ASUS VivoBook 15,Screen,en,Lines across the screen and flickering,Replaced LCD panel with compatible part. Checked backlight and hinges. Display working normally.,189,resolved,6
+T-0008,2025-08-16,walk-in,Dell Inspiron 15,Complaint,en,"Screen replaced but now has dead pixel, very unhappy",Escalated to service manager. Manager called customer within 1 business day and resolved.,0,escalated,9
+T-0009,2025-08-23,email,Acer Aspire 5,Screen,en,Cracked laptop screen after drop,Replaced LCD panel with compatible part. Checked backlight and hinges. Display working normally.,189,resolved,4
+T-0010,2025-08-24,phone,HP Pavilion 15,Complaint,en,Was charged more than the quote,Escalated to service manager. Manager called customer within 1 business day and resolved.,0,escalated,3
+T-0011,2025-08-27,phone,Small business office,Email setup,en,Staff not receiving emails on phones,"Configured Microsoft 365 mailboxes, migrated old emails, set up phones for 4 users.",299,resolved,1
+T-0012,2025-08-30,phone,Lenovo IdeaPad 5,Overheating,en,"Laptop hot near the hinge, games lag","Internal clean, removed dust from fan and heatsink, replaced thermal paste. Temperatures back to normal under load.",89,resolved,2
+T-0013,2025-08-30,phone,HP EliteBook 840,Data recovery,en,"Hard drive clicking, need data",Drive had physical damage. Recovered data from failing drive in clean process. Customer files returned on new drive.,399,resolved,7
+T-0014,2025-09-05,website,Google Pixel 7,Complaint,en,"Repair took too long, I want a refund",Escalated to service manager. Manager called customer within 1 business day and resolved.,0,escalated,8
+T-0015,2025-09-06,phone,ASUS VivoBook 15,Slow performance,en,"Computer slow, lots of pop-ups","Tune-up: removed unwanted startup programs, updated Windows and drivers.",99,resolved,6
+T-0016,2025-09-08,onsite,HP Pavilion 15,Screen,en,Cracked laptop screen after drop,Replaced LCD panel with compatible part. Checked backlight and hinges. Display working normally.,189,resolved,4
+T-0017,2025-09-09,SMS,HP ProDesk 400,Windows/software,en,"Cannot log in, password not accepted",Repaired Windows install and cleared corrupted update files. Data intact.,149,resolved,6
+T-0018,2025-09-10,walk-in,HP EliteBook 840,Wi-Fi/network,en,Printer not found on network,Updated Wi-Fi driver and reset network stack. Connection stable.,89,resolved,4
+T-0019,2025-09-12,SMS,Samsung Galaxy A52,Charging,en,Phone says moisture detected in port,Cleaned charging port of lint. Port was worn so replaced charging port flex.,99,resolved,3
+T-0020,2025-09-15,phone,Acer Aspire 5,Data recovery,pa,"ਮੇਰੀਆਂ ਫੋਟੋਆਂ ਡਿਲੀਟ ਹੋ ਗਈਆਂ ਹਨ, ਵਾਪਸ ਚਾਹੀਦੀਆਂ ਹਨ",Drive had physical damage. Recovered data from failing drive in clean process. Customer files returned on new drive.,399,resolved,1
+T-0021,2025-09-16,onsite,Lenovo ThinkPad T14,Keyboard,en,Several keys not working,Replaced keyboard. All keys tested.,149,resolved,3
+T-0022,2025-09-28,SMS,Lenovo IdeaPad 5,Battery,en,Laptop only works when plugged in,Battery health below 60 percent. Replaced battery and recalibrated. Swollen battery disposed of safely.,139,resolved,7
+T-0023,2025-10-04,email,Custom gaming PC,Data recovery,en,Deleted photos folder by mistake,Recovered 95 percent of files from drive and copied to new USB drive for customer.,149,resolved,4
+T-0024,2025-10-08,email,iPhone 13,Screen,en,Green line on phone display after drop,"Replaced screen assembly. Tested touch, Face ID or fingerprint, and brightness.",169,resolved,6
+T-0025,2025-10-09,walk-in,Acer Aspire 5,Screen,en,Screen black but external monitor works,Replaced LCD panel with compatible part. Checked backlight and hinges. Display working normally.,189,resolved,9
+T-0026,2025-10-10,phone,Oppo A77,Charging,hi,फ़ोन चार्ज नहीं हो रहा है,Faulty charger. Supplied replacement genuine charger. DC jack tested OK.,79,resolved,4
+T-0027,2025-10-11,walk-in,Apple MacBook Pro 13,Data recovery,en,"Laptop dead, need my work files",Recovered 95 percent of files from drive and copied to new USB drive for customer.,149,resolved,9
+T-0028,2025-10-12,website,Lenovo IdeaPad 5,Slow performance,en,"Computer very slow to start, takes 10 minutes","Hard drive failing. Cloned data to new SSD, removed startup bloat. Boot time now 25 seconds.",179,resolved,5
+T-0029,2025-10-17,onsite,HP Pavilion 15,Liquid damage,en,Laptop not working after rain,Liquid damage assessment. Cleaned corrosion from board; keyboard replaced. Device working but customer advised of reduced warranty on liquid-damaged devices.,229,resolved,5
+T-0030,2025-10-17,website,ASUS VivoBook 15,Overheating,en,"Fan is loud and grinding, laptop overheating","Internal clean, removed dust from fan and heatsink, replaced thermal paste. Temperatures back to normal under load.",89,resolved,6
+T-0031,2025-10-18,onsite,Dell Inspiron 15,Battery,en,Laptop battery only lasts 30 minutes,Battery health below 60 percent. Replaced battery and recalibrated. Swollen battery disposed of safely.,139,resolved,9
+T-0032,2025-10-19,website,HP Pavilion 15,Power,en,PC turns on then off after 2 seconds,Diagnosed failed motherboard power circuit. Customer approved board-level repair; device now powers on normally.,249,resolved,1
+T-0033,2025-10-21,phone,Lenovo IdeaPad 5,Data recovery,en,"Hard drive clicking, need data",Drive had physical damage. Recovered data from failing drive in clean process. Customer files returned on new drive.,399,resolved,3
+T-0034,2025-10-26,phone,HP Pavilion 15,Virus/malware,en,"Antivirus says threat found, cannot remove","Removed adware and scam extensions, full malware scan, reset browsers. Advised customer never to call numbers shown in pop-ups.",119,resolved,5
+T-0035,2025-11-07,onsite,Apple MacBook Pro 13,Complaint,en,Was charged more than the quote,Escalated to service manager. Manager called customer within 1 business day and resolved.,0,escalated,8
+T-0036,2025-11-13,onsite,Acer Aspire 5,Upgrade,en,Want RAM upgrade for video editing,"Installed upgrade, cloned system and tested performance.",179,resolved,8
+T-0037,2025-11-29,website,Lenovo ThinkPad T14,Keyboard,en,Keyboard typing wrong letters,Replaced keyboard. All keys tested.,149,resolved,3
+T-0038,2025-11-29,onsite,ASUS VivoBook 15,Data recovery,en,"Hard drive clicking, need data",Drive had physical damage. Recovered data from failing drive in clean process. Customer files returned on new drive.,399,resolved,1
+T-0039,2025-12-07,phone,Dell Latitude 5420,Windows/software,en,"Cannot log in, password not accepted",Repaired Windows install and cleared corrupted update files. Data intact.,149,resolved,6
+T-0040,2025-12-08,phone,HP ProDesk 400,Slow performance,pa,ਕੰਪਿਊਟਰ ਬਹੁਤ ਹੌਲੀ ਚੱਲਦਾ ਹੈ,"Tune-up: removed unwanted startup programs, updated Windows and drivers.",99,resolved,3
+T-0041,2025-12-09,walk-in,Acer Aspire 5,Wi-Fi/network,en,Printer not found on network,Updated Wi-Fi driver and reset network stack. Connection stable.,89,resolved,9
+T-0042,2025-12-10,onsite,Apple MacBook Air M1,Windows/software,en,"Cannot log in, password not accepted",Repaired Windows install and cleared corrupted update files. Data intact.,149,resolved,8
+T-0043,2025-12-14,email,HP ProDesk 400,Data recovery,en,"External drive not showing up, need family photos",Recovered 95 percent of files from drive and copied to new USB drive for customer.,149,resolved,6
+T-0044,2025-12-14,phone,Home office,Onsite setup,en,Need new printer installed for office,"Onsite visit: installed and tested devices, configured network and printing for all users.",209,resolved,7
+T-0045,2025-12-18,website,Lenovo IdeaPad 5,Overheating,en,Laptop gets very hot and shuts down after 20 minutes,"Internal clean, removed dust from fan and heatsink, replaced thermal paste. Temperatures back to normal under load.",89,resolved,8
+T-0046,2025-12-28,onsite,Oppo A77,Screen,en,"Phone screen cracked, touch not responding in corner","Replaced screen assembly. Tested touch, Face ID or fingerprint, and brightness.",169,resolved,9
+T-0047,2026-01-05,walk-in,Samsung Galaxy A52,Complaint,en,"Screen replaced but now has dead pixel, very unhappy",Escalated to service manager. Manager called customer within 1 business day and resolved.,0,escalated,5
+T-0048,2026-01-11,walk-in,Acer Aspire 5,Charging,en,"Charger gets hot, laptop not charging",Faulty charger. Supplied replacement genuine charger. DC jack tested OK.,79,resolved,2
+T-0049,2026-01-11,SMS,Samsung Galaxy S21,Screen,en,"Phone screen cracked, touch not responding in corner","Replaced screen assembly. Tested touch, Face ID or fingerprint, and brightness.",169,resolved,8
+T-0050,2026-01-11,email,Acer Aspire 5,Keyboard,en,Several keys not working,Replaced keyboard. All keys tested.,149,resolved,4
+T-0051,2026-01-11,email,Oppo A77,Screen,en,Phone screen black but phone vibrates,"Replaced screen assembly. Tested touch, Face ID or fingerprint, and brightness.",169,resolved,1
+T-0052,2026-01-13,website,Apple MacBook Air M1,Slow performance,en,"Computer very slow to start, takes 10 minutes","Hard drive failing. Cloned data to new SSD, removed startup bloat. Boot time now 25 seconds.",179,resolved,7
+T-0053,2026-01-14,website,HP EliteBook 840,Charging,en,"Laptop not charging, light does not come on",Faulty charger. Supplied replacement genuine charger. DC jack tested OK.,79,resolved,6
+T-0054,2026-01-15,email,Small business office,Onsite setup,en,Need new printer installed for office,"Onsite visit: installed and tested devices, configured network and printing for all users.",209,resolved,4
+T-0055,2026-01-16,onsite,ASUS VivoBook 15,Data recovery,en,"Laptop dead, need my work files",Recovered 95 percent of files from drive and copied to new USB drive for customer.,149,resolved,7
+T-0056,2026-01-18,email,Lenovo ThinkPad T14,Windows/software,en,Outlook not opening,Repaired Windows install and cleared corrupted update files. Data intact.,149,resolved,7
+T-0057,2026-01-20,onsite,Home office,Onsite setup,en,New staff computer setup for small business,"Onsite visit: installed and tested devices, configured network and printing for all users.",209,resolved,9
+T-0058,2026-01-28,website,ASUS VivoBook 15,Data recovery,en,Deleted photos folder by mistake,Recovered 95 percent of files from drive and copied to new USB drive for customer.,149,resolved,7
+T-0059,2026-02-01,onsite,Dell Inspiron 15,Battery,en,"Battery swollen, touchpad lifting up",Battery health below 60 percent. Replaced battery and recalibrated. Swollen battery disposed of safely.,139,resolved,6
+T-0060,2026-02-01,website,Dell Inspiron 15,Overheating,en,"Fan is loud and grinding, laptop overheating","Internal clean, removed dust from fan and heatsink, replaced thermal paste. Temperatures back to normal under load.",89,resolved,6
+T-0061,2026-02-02,website,ASUS VivoBook 15,Power,en,Laptop powers on but no display,Diagnosed failed motherboard power circuit. Customer approved board-level repair; device now powers on normally.,249,resolved,6
+T-0062,2026-02-04,SMS,Acer Aspire 5,Data recovery,en,"External drive not showing up, need family photos",Recovered 95 percent of files from drive and copied to new USB drive for customer.,149,resolved,8
+T-0063,2026-02-09,phone,Lenovo ThinkPad T14,Overheating,en,Fan making grinding noise and laptop overheating again after previous clean,Fan bearing worn. Replaced cooling fan with genuine part. Tested 1 hour under load with no shutdowns.,149,resolved,9
+T-0064,2026-02-10,phone,ASUS VivoBook 15,Wi-Fi/network,en,Internet drops every few minutes,Updated Wi-Fi driver and reset network stack. Connection stable.,89,resolved,9
+T-0065,2026-02-10,email,Home office,Onsite setup,en,Set up Wi-Fi for home office,"Onsite visit: installed and tested devices, configured network and printing for all users.",209,resolved,7
+T-0066,2026-02-16,walk-in,Lenovo IdeaPad 5,Data recovery,en,Deleted photos folder by mistake,Recovered 95 percent of files from drive and copied to new USB drive for customer.,149,resolved,6
+T-0067,2026-02-21,SMS,Apple MacBook Pro 13,Overheating,en,"Laptop hot near the hinge, games lag","Internal clean, removed dust from fan and heatsink, replaced thermal paste. Temperatures back to normal under load.",89,resolved,4
+T-0068,2026-03-02,email,Dell OptiPlex 7090,Upgrade,en,Upgrade old hard drive to SSD,"Installed upgrade, cloned system and tested performance.",179,resolved,7
+T-0069,2026-03-02,phone,Apple MacBook Pro 13,Overheating,en,Laptop gets very hot and shuts down after 20 minutes,"Internal clean, removed dust from fan and heatsink, replaced thermal paste. Temperatures back to normal under load.",89,resolved,8
+T-0070,2026-03-03,walk-in,Google Pixel 7,Screen,en,Green line on phone display after drop,"Replaced screen assembly. Tested touch, Face ID or fingerprint, and brightness.",169,resolved,4
+T-0071,2026-03-05,onsite,HP EliteBook 840,Liquid damage,en,Spilled coffee on laptop keyboard,Liquid damage assessment. Cleaned corrosion from board; keyboard replaced. Device working but customer advised of reduced warranty on liquid-damaged devices.,229,resolved,7
+T-0072,2026-03-06,walk-in,Apple MacBook Pro 13,Screen,en,Screen black but external monitor works,Replaced LCD panel with compatible part. Checked backlight and hinges. Display working normally.,189,resolved,5
+T-0073,2026-03-08,website,Lenovo ThinkPad T14,Battery,en,Laptop battery only lasts 30 minutes,Battery health below 60 percent. Replaced battery and recalibrated. Swollen battery disposed of safely.,139,resolved,2
+T-0074,2026-03-10,SMS,Lenovo IdeaPad 5,Blue screen,en,Random restarts with blue screen IRQL_NOT_LESS_OR_EQUAL,Memory test failed on one RAM module. Replaced RAM. 24-hour stress test passed.,129,resolved,1
+T-0075,2026-03-12,walk-in,Apple MacBook Pro 13,Complaint,en,"Repair took too long, I want a refund",Escalated to service manager. Manager called customer within 1 business day and resolved.,0,escalated,9
+T-0076,2026-03-13,walk-in,Lenovo ThinkPad T14,Data recovery,en,"Laptop dead, need my work files",Recovered 95 percent of files from drive and copied to new USB drive for customer.,149,resolved,8
+T-0077,2026-03-27,onsite,HP EliteBook 840,Battery,en,Laptop only works when plugged in,Battery health below 60 percent. Replaced battery and recalibrated. Swollen battery disposed of safely.,139,resolved,7
+T-0078,2026-03-28,onsite,Lenovo IdeaPad 5,Overheating,pa,ਲੈਪਟਾਪ ਬਹੁਤ ਗਰਮ ਹੋ ਜਾਂਦਾ ਹੈ ਤੇ ਬੰਦ ਹੋ ਜਾਂਦਾ ਹੈ,Fan bearing worn. Replaced cooling fan with genuine part. Tested 1 hour under load with no shutdowns.,149,resolved,2
+T-0079,2026-03-29,walk-in,HP Pavilion 15,Power,en,PC turns on then off after 2 seconds,Diagnosed failed motherboard power circuit. Customer approved board-level repair; device now powers on normally.,249,resolved,2
+T-0080,2026-04-04,email,Dell Latitude 5420,Slow performance,en,"Computer slow, lots of pop-ups","Tune-up: removed unwanted startup programs, updated Windows and drivers.",99,resolved,5
+T-0081,2026-04-08,phone,Small business office,Email setup,en,Move business email to Microsoft 365,"Configured Microsoft 365 mailboxes, migrated old emails, set up phones for 4 users.",299,resolved,4
+T-0082,2026-04-09,SMS,Dell Latitude 5420,Power,en,Laptop powers on but no display,Diagnosed failed motherboard power circuit. Customer approved board-level repair; device now powers on normally.,249,resolved,1
+T-0083,2026-04-10,SMS,Dell Inspiron 15,Data recovery,en,Deleted photos folder by mistake,Recovered 95 percent of files from drive and copied to new USB drive for customer.,149,resolved,8
+T-0084,2026-04-11,walk-in,HP EliteBook 840,Windows/software,en,"Cannot log in, password not accepted",Repaired Windows install and cleared corrupted update files. Data intact.,149,resolved,3
+T-0085,2026-04-11,website,Custom gaming PC,Slow performance,en,"Computer slow, lots of pop-ups","Tune-up: removed unwanted startup programs, updated Windows and drivers.",99,resolved,5
+T-0086,2026-04-12,website,ASUS VivoBook 15,Battery,en,Laptop battery only lasts 30 minutes,Battery health below 60 percent. Replaced battery and recalibrated. Swollen battery disposed of safely.,139,resolved,4
+T-0087,2026-04-12,website,HP EliteBook 840,Slow performance,en,"Computer slow, lots of pop-ups","Tune-up: removed unwanted startup programs, updated Windows and drivers.",99,resolved,4
+T-0088,2026-04-18,website,HP EliteBook 840,Complaint,en,"Repair took too long, I want a refund",Escalated to service manager. Manager called customer within 1 business day and resolved.,0,escalated,8
+T-0089,2026-04-25,walk-in,Samsung Galaxy S21,Screen,pa,ਫੋਨ ਦੀ ਸਕਰੀਨ ਟੁੱਟ ਗਈ ਹੈ,"Replaced screen assembly. Tested touch, Face ID or fingerprint, and brightness.",169,resolved,4
+T-0090,2026-04-27,onsite,Lenovo IdeaPad 5,Blue screen,en,Random restarts with blue screen IRQL_NOT_LESS_OR_EQUAL,Memory test failed on one RAM module. Replaced RAM. 24-hour stress test passed.,129,resolved,6
+T-0091,2026-05-01,SMS,iPhone 13,Screen,hi,"फ़ोन की स्क्रीन टूट गई है, टच काम नहीं कर रहा","Replaced screen assembly. Tested touch, Face ID or fingerprint, and brightness.",169,resolved,7
+T-0092,2026-05-03,onsite,Home office,Onsite setup,en,New staff computer setup for small business,"Onsite visit: installed and tested devices, configured network and printing for all users.",209,resolved,2
+T-0093,2026-05-05,website,Dell OptiPlex 7090,Upgrade,en,Want RAM upgrade for video editing,"Installed upgrade, cloned system and tested performance.",179,resolved,9
+T-0094,2026-05-06,walk-in,iPhone 13,Complaint,en,"Repair took too long, I want a refund",Escalated to service manager. Manager called customer within 1 business day and resolved.,0,escalated,9
+T-0095,2026-05-09,SMS,Dell Inspiron 15,Virus/malware,hi,कंप्यूटर पर बहुत सारे पॉप-अप आ रहे हैं,"Removed adware and scam extensions, full malware scan, reset browsers. Advised customer never to call numbers shown in pop-ups.",119,resolved,1
+T-0096,2026-05-10,onsite,Dell OptiPlex 7090,Blue screen,en,Blue screen error MEMORY_MANAGEMENT,Memory test failed on one RAM module. Replaced RAM. 24-hour stress test passed.,129,resolved,6
+T-0097,2026-05-14,phone,HP EliteBook 840,Screen,en,Screen black but external monitor works,Replaced LCD panel with compatible part. Checked backlight and hinges. Display working normally.,189,resolved,4
+T-0098,2026-05-18,walk-in,Apple MacBook Pro 13,Overheating,en,Fan making grinding noise and laptop overheating again after previous clean,Fan bearing worn. Replaced cooling fan with genuine part. Tested 1 hour under load with no shutdowns.,149,resolved,1
+T-0099,2026-05-18,website,Small business office,Onsite setup,en,Set up Wi-Fi for home office,"Onsite visit: installed and tested devices, configured network and printing for all users.",209,resolved,9
+T-0100,2026-05-18,onsite,Dell Latitude 5420,Screen,en,Screen black but external monitor works,Replaced LCD panel with compatible part. Checked backlight and hinges. Display working normally.,189,resolved,2
+T-0101,2026-05-20,email,Home office,Onsite setup,en,Set up Wi-Fi for home office,"Onsite visit: installed and tested devices, configured network and printing for all users.",209,resolved,4
+T-0102,2026-05-20,walk-in,Dell Inspiron 15,Battery,en,"Battery swollen, touchpad lifting up",Battery health below 60 percent. Replaced battery and recalibrated. Swollen battery disposed of safely.,139,resolved,1
+T-0103,2026-05-20,walk-in,Lenovo IdeaPad 5,Charging,en,"Laptop not charging, light does not come on",Faulty charger. Supplied replacement genuine charger. DC jack tested OK.,79,resolved,9
+T-0104,2026-05-21,website,Acer Aspire 5,Battery,en,Laptop only works when plugged in,Battery health below 60 percent. Replaced battery and recalibrated. Swollen battery disposed of safely.,139,resolved,9
+T-0105,2026-05-24,SMS,Dell Inspiron 15,Charging,en,"Charger gets hot, laptop not charging",Faulty charger. Supplied replacement genuine charger. DC jack tested OK.,79,resolved,2
+T-0106,2026-05-28,website,Lenovo ThinkPad T14,Liquid damage,en,Laptop not working after rain,Liquid damage assessment. Cleaned corrosion from board; keyboard replaced. Device working but customer advised of reduced warranty on liquid-damaged devices.,229,resolved,1
+T-0107,2026-06-05,walk-in,HP ProDesk 400,Blue screen,en,Random restarts with blue screen IRQL_NOT_LESS_OR_EQUAL,Memory test failed on one RAM module. Replaced RAM. 24-hour stress test passed.,129,resolved,2
+T-0108,2026-06-06,website,HP Pavilion 15,Overheating,en,"Laptop hot near the hinge, games lag","Internal clean, removed dust from fan and heatsink, replaced thermal paste. Temperatures back to normal under load.",89,resolved,4
+T-0109,2026-06-10,onsite,Lenovo ThinkPad T14,Data recovery,en,"Hard drive clicking, need data",Drive had physical damage. Recovered data from failing drive in clean process. Customer files returned on new drive.,399,resolved,7
+T-0110,2026-06-14,walk-in,Apple MacBook Air M1,Upgrade,en,Upgrade old hard drive to SSD,"Installed upgrade, cloned system and tested performance.",179,resolved,5
+T-0111,2026-06-23,walk-in,Samsung Galaxy A52,Charging,en,Phone not charging unless cable held at angle,Cleaned charging port of lint. Port was worn so replaced charging port flex.,99,resolved,4
+T-0112,2026-06-25,onsite,Lenovo IdeaPad 5,Power,en,Laptop powers on but no display,Diagnosed failed motherboard power circuit. Customer approved board-level repair; device now powers on normally.,249,resolved,9
+T-0113,2026-06-28,SMS,HP EliteBook 840,Upgrade,en,Want RAM upgrade for video editing,"Installed upgrade, cloned system and tested performance.",179,resolved,7
+T-0114,2026-07-18,phone,Small business office,Email setup,en,Move business email to Microsoft 365,"Configured Microsoft 365 mailboxes, migrated old emails, set up phones for 4 users.",299,resolved,9
+T-0115,2026-07-18,website,Samsung Galaxy A52,Charging,en,Charging port loose,Cleaned charging port of lint. Port was worn so replaced charging port flex.,99,resolved,9
+T-0116,2026-07-20,website,iPhone 12,Screen,en,Green line on phone display after drop,"Replaced screen assembly. Tested touch, Face ID or fingerprint, and brightness.",169,resolved,4
+T-0117,2026-07-24,email,Apple MacBook Pro 13,Data recovery,en,"Laptop dead, need my work files",Recovered 95 percent of files from drive and copied to new USB drive for customer.,149,resolved,1
+T-0118,2026-07-25,website,Dell OptiPlex 7090,Wi-Fi/network,en,Laptop will not connect to Wi-Fi,Updated Wi-Fi driver and reset network stack. Connection stable.,89,resolved,1
+T-0119,2026-07-25,website,Samsung Galaxy A52,Battery,hi,फ़ोन की बैटरी बहुत जल्दी खत्म हो जाती है,Replaced battery. Battery health now 100 percent.,89,resolved,8
+T-0120,2026-07-28,onsite,HP Pavilion 15,Battery,en,Laptop battery only lasts 30 minutes,Battery health below 60 percent. Replaced battery and recalibrated. Swollen battery disposed of safely.,139,resolved,3
+T-0121,2026-07-30,website,ASUS VivoBook 15,Upgrade,en,Want RAM upgrade for video editing,"Installed upgrade, cloned system and tested performance.",179,resolved,8
+T-0122,2026-08-17,onsite,Lenovo IdeaPad 5,Overheating,en,Fan making grinding noise and laptop overheating again after previous clean,Fan bearing worn. Replaced cooling fan with genuine part. Tested 1 hour under load with no shutdowns.,149,resolved,6
+T-0123,2026-08-22,email,iPhone 13,Charging,en,Charging port loose,Cleaned charging port of lint. Port was worn so replaced charging port flex.,99,resolved,9
+T-0124,2026-08-23,email,Apple MacBook Air M1,Slow performance,en,Laptop freezes when opening Chrome,"Hard drive failing. Cloned data to new SSD, removed startup bloat. Boot time now 25 seconds.",179,resolved,7
+T-0125,2026-08-23,website,iPhone 12,Battery,pa,ਫੋਨ ਦੀ ਬੈਟਰੀ ਜਲਦੀ ਖਤਮ ਹੋ ਜਾਂਦੀ ਹੈ,Replaced battery. Battery health now 100 percent.,89,resolved,8
+T-0126,2026-08-31,SMS,HP Pavilion 15,Overheating,hi,लैपटॉप बहुत गर्म हो जाता है और पंखा तेज़ आवाज़ करता है,Fan bearing worn. Replaced cooling fan with genuine part. Tested 1 hour under load with no shutdowns.,149,resolved,4
+T-0127,2026-09-03,SMS,Dell Inspiron 15,Virus/malware,en,Browser homepage changed and lots of ads,"Removed adware and scam extensions, full malware scan, reset browsers. Advised customer never to call numbers shown in pop-ups.",119,resolved,9
+T-0128,2026-09-07,phone,Apple MacBook Air M1,Power,en,PC turns on then off after 2 seconds,Diagnosed failed motherboard power circuit. Customer approved board-level repair; device now powers on normally.,249,resolved,9
+T-0129,2026-09-07,website,ASUS VivoBook 15,Upgrade,en,Upgrade old hard drive to SSD,"Installed upgrade, cloned system and tested performance.",179,resolved,8
+T-0130,2026-09-09,onsite,Apple MacBook Air M1,Data recovery,en,"Hard drive clicking, need data",Drive had physical damage. Recovered data from failing drive in clean process. Customer files returned on new drive.,399,resolved,9
+T-0131,2026-09-19,phone,Small business office,Email setup,en,Move business email to Microsoft 365,"Configured Microsoft 365 mailboxes, migrated old emails, set up phones for 4 users.",299,resolved,9
+T-0132,2026-09-22,SMS,Dell Inspiron 15,Virus/malware,en,"Pop-ups saying my computer is infected, asked to call a number","Removed adware and scam extensions, full malware scan, reset browsers. Advised customer never to call numbers shown in pop-ups.",119,resolved,5
+T-0133,2026-09-24,walk-in,Small business office,Email setup,en,Staff not receiving emails on phones,"Configured Microsoft 365 mailboxes, migrated old emails, set up phones for 4 users.",299,resolved,5
+T-0134,2026-09-26,SMS,Dell Inspiron 15,Battery,en,Laptop battery only lasts 30 minutes,Battery health below 60 percent. Replaced battery and recalibrated. Swollen battery disposed of safely.,139,resolved,7
+T-0135,2026-10-09,email,ASUS VivoBook 15,Overheating,en,"Fan is loud and grinding, laptop overheating","Internal clean, removed dust from fan and heatsink, replaced thermal paste. Temperatures back to normal under load.",89,resolved,7
+T-0136,2026-10-13,phone,Motorola G60,Charging,en,Charging port loose,Cleaned charging port of lint. Port was worn so replaced charging port flex.,99,resolved,5
+T-0137,2026-10-14,SMS,Small business office,Onsite setup,en,Need new printer installed for office,"Onsite visit: installed and tested devices, configured network and printing for all users.",209,resolved,2
+T-0138,2026-10-15,email,HP EliteBook 840,Data recovery,en,"Hard drive clicking, need data",Drive had physical damage. Recovered data from failing drive in clean process. Customer files returned on new drive.,399,resolved,5
+T-0139,2026-10-16,phone,ASUS VivoBook 15,Screen,en,Cracked laptop screen after drop,Replaced LCD panel with compatible part. Checked backlight and hinges. Display working normally.,189,resolved,1
+T-0140,2026-10-17,website,HP EliteBook 840,Keyboard,en,Several keys not working,Replaced keyboard. All keys tested.,149,resolved,5
+T-0141,2026-10-20,onsite,Lenovo IdeaPad 5,Upgrade,en,Want RAM upgrade for video editing,"Installed upgrade, cloned system and tested performance.",179,resolved,5
+T-0142,2026-10-20,website,Small business office,Email setup,en,Staff not receiving emails on phones,"Configured Microsoft 365 mailboxes, migrated old emails, set up phones for 4 users.",299,resolved,5
+T-0143,2026-10-30,SMS,HP Pavilion 15,Battery,en,Laptop only works when plugged in,Battery health below 60 percent. Replaced battery and recalibrated. Swollen battery disposed of safely.,139,resolved,3
+T-0144,2026-10-31,onsite,Apple MacBook Air M1,Data recovery,en,"Hard drive clicking, need data",Drive had physical damage. Recovered data from failing drive in clean process. Customer files returned on new drive.,399,resolved,8
+T-0145,2026-11-08,email,Samsung Galaxy S21,Battery,en,Phone battery drains by lunchtime,Replaced battery. Battery health now 100 percent.,89,resolved,9
+T-0146,2026-11-10,walk-in,Lenovo IdeaPad 5,Wi-Fi/network,en,Laptop will not connect to Wi-Fi,Updated Wi-Fi driver and reset network stack. Connection stable.,89,resolved,9
+T-0147,2026-11-12,phone,Dell Latitude 5420,Data recovery,en,"Hard drive clicking, need data",Drive had physical damage. Recovered data from failing drive in clean process. Customer files returned on new drive.,399,resolved,6
+T-0148,2026-11-13,email,Samsung Galaxy A52,Charging,en,Phone says moisture detected in port,Cleaned charging port of lint. Port was worn so replaced charging port flex.,99,resolved,1
+T-0149,2026-12-09,phone,Dell Latitude 5420,Overheating,en,Fan making grinding noise and laptop overheating again after previous clean,Fan bearing worn. Replaced cooling fan with genuine part. Tested 1 hour under load with no shutdowns.,149,resolved,5
+T-0150,2026-12-10,onsite,iPhone 13,Battery,en,Phone shuts down at 30 percent,Replaced battery. Battery health now 100 percent.,89,resolved,6

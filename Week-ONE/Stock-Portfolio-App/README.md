@@ -11,7 +11,7 @@ The implementation plan was to validate the CSV first, build the AUD transaction
 Run from this folder with [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```sh
-uv sync
+uv sync --all-packages   # shared workspace: run from the Agentic-AI-Apps root; never plain `uv sync`
 uv run streamlit run app.py
 ```
 
