@@ -37,3 +37,7 @@ Week-TWO/rag-engine/data/
 *.backup.ipynb
 *.backup.py
 backup_before_*/
+
+# Tool-generated skill links (point into .venv): never commit
+.agents/
+.claude/
