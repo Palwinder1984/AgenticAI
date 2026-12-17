@@ -1,12 +1,12 @@
 # AgenticAI repository guidance
 
-This repository holds multiple projects. Keep project-specific code, dependencies, and assets in their own folders. The current project is [Stock-Portfolio-App](Week-ONE/Stock-Portfolio-App/).
+This repository holds multiple projects. Keep project-specific code, dependencies, and assets in their own folders. Projects: [Stock-Portfolio-App](Week-ONE/Stock-Portfolio-App/), [Repair-Job-Insights](Week-ONE/Repair-Job-Insights/) and the Week 2 [rag-engine](Week-TWO/rag-engine/). Each has a design file in [system-design/](system-design/).
 
 ## Plan before implementing
 
 1. Read the relevant project README and inspect the existing code and working tree.
 2. For changes that affect multiple components or alter data, accounting, or user-facing behavior, outline the goal, data flow, decisions, and acceptance checks before editing. Resolve any ambiguity that would change the result.
-3. Keep the [system design](system-design/) and the [project planning summary](Week-ONE/Stock-Portfolio-App/README.md#planning-before-implementation) aligned with any architectural or accounting changes.
+3. Keep the project's file in [system design](system-design/) and the [project planning summary](Week-ONE/Stock-Portfolio-App/README.md#planning-before-implementation) aligned with any architectural or accounting changes.
 
 ## Stock Portfolio App
 
