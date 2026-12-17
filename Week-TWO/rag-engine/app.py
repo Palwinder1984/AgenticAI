@@ -139,6 +139,12 @@ with st.sidebar:
     mode = st.radio("Who is chatting?", ["customer", "staff"], format_func=lambda m:
                     "🙋 Customer" if m == "customer" else "🧑‍🔧 Staff (internal)",
                     help="Customers see our public help docs only. Staff also see past repair tickets.")
+    # Switching who is chatting starts a fresh conversation (new thread_id = empty memory too),
+    # so staff answers about internal tickets never stay on screen or in the chat history.
+    if ss.get("active_mode") != mode:
+        if "active_mode" in ss:
+            ss.thread_id, ss.messages, ss.pending = str(uuid.uuid4()), [], None
+        ss.active_mode = mode
     show_trace = st.toggle("Show how answers are made", value=(mode == "staff"))
     if st.button("✨ New conversation", use_container_width=True):
         ss.thread_id, ss.messages, ss.pending = str(uuid.uuid4()), [], None
