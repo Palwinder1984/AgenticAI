@@ -5,10 +5,17 @@ files never hard-code paths, model names or chunk sizes.
 """
 import os
 from pathlib import Path
+from typing import TypeVar, cast
+
+from pydantic import BaseModel
 
 from dotenv import load_dotenv
 
 load_dotenv(override=True)
+
+# Quieter Hugging Face output on Windows (no symlink warnings, no progress noise after first download)
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 # ---- Paths ---------------------------------------------------------------
 ROOT = Path(__file__).parent
@@ -41,6 +48,7 @@ CHUNK_OVERLAP = _profile["chunk_overlap"]
 CHROMA_DIR = DATA_DIR / f"chroma_{EMBED_MODEL}"
 
 
+# Builds the embedding model (text -> numbers) chosen by EMBED_MODEL in .env.
 def get_embeddings():
     """Return the embedding model for the active EMBED_MODEL profile."""
     if EMBED_MODEL == "openai":
@@ -55,12 +63,35 @@ def get_embeddings():
     )
 
 
+
+# ---- Retrieval (retrieve.py) ---------------------------------------------
+# Multilingual cross-encoder (MS MARCO translated into 14 languages): reads question + chunk
+# together. The popular ms-marco-MiniLM-L-6-v2 is English-only and would misjudge hi/pa tickets.
+RERANK_MODEL = os.getenv("RERANK_MODEL", "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1")
+# Use the reranker in the live bot? Eval run 2 (17 Dec): hybrid WITHOUT rerank had higher final-context
+# recall (82% vs 75%) and MRR (0.78 vs 0.75), and was ~0.4 s faster. It did not earn its cost on this
+# corpus, so it is off by default and kept for the ablation in run_evals.py. Set USE_RERANK=true to try.
+USE_RERANK = os.getenv("USE_RERANK", "false").lower() == "true"
+CANDIDATES_K = int(os.getenv("CANDIDATES_K", 20))   # each retriever returns this many; fused list is cut to this
+FINAL_K = int(os.getenv("FINAL_K", 5))              # chunks kept after rerank (fewer, sharper = less "lost in the middle")
+RELATED_LIMIT = int(os.getenv("RELATED_LIMIT", 2))  # max extra exception partners added (FAQ-17 -> FAQ-19)
+W_DENSE = float(os.getenv("W_DENSE", 0.5))          # RRF weights: raise W_BM25 for ID-heavy questions
+W_BM25 = float(os.getenv("W_BM25", 0.5))
+# Drop chunks the reranker scores as near-irrelevant (0..1). Fewer, sharper chunks beat
+# padding the prompt with noise ("lost in the middle"). Exception partners are still added.
+MIN_RERANK_SCORE = float(os.getenv("MIN_RERANK_SCORE", 0.05))
+# ...but never below MIN_KEEP chunks. Eval run 1 showed the multilingual reranker gives low absolute
+# scores even to correct chunks: an absolute-only floor sent 1.4 chunks on average (often zero) and cut
+# final-context recall from 75% (hybrid) to 61%. Sufficiency is judged later by the grade node instead.
+MIN_KEEP = int(os.getenv("MIN_KEEP", 3))
+
 # ---- Chat model (used from Wednesday: answer generation) -----------------
 # LLM_PROVIDER = openrouter (course credits) | mistral (course credits) | openai
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "openrouter")
 LLM_MODEL = os.getenv("LLM_MODEL", "openai/gpt-4o-mini")   # OpenRouter model id
 
 
+# Builds the chat model (OpenRouter / Mistral / OpenAI) chosen in .env.
 def get_llm(temperature: float = 0):
     """Return the chat model chosen in .env. Same LangChain interface for all providers."""
     from langchain.chat_models import init_chat_model
@@ -79,3 +110,12 @@ def get_llm(temperature: float = 0):
                                model_provider="mistralai", temperature=temperature)
     return init_chat_model(model=os.getenv("LLM_MODEL", "gpt-4o-mini"),
                            model_provider="openai", temperature=temperature)
+
+
+T = TypeVar("T", bound=BaseModel)
+
+
+# Asks the LLM and gets the reply back as the given Pydantic class (e.g. Route, Answer).
+# cast() only tells the type checker (Pylance) what comes back; it changes nothing at run time.
+def ask_structured(schema: type[T], messages: list, temperature: float = 0) -> T:
+    return cast(T, get_llm(temperature).with_structured_output(schema).invoke(messages))

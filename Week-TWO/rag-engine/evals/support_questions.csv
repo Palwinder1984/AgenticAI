@@ -1,0 +1,23 @@
+id,question,mode,label,type,language,required_ids,must_include,expected_behaviour
+Q01,What time do you open on Saturday?,customer,answerable,simple,en,FAQ-01,10,Saturday 10:00 am to 2:00 pm; cite FAQ-01
+Q02,How much is a diagnosis?,customer,answerable,simple,en,FAQ-07,49,$49 and it is taken off the final invoice if the repair goes ahead; cite FAQ-07
+Q03,Can I pay with Apple Pay?,customer,answerable,simple,en,FAQ-44,Apple Pay,Yes - Apple Pay accepted (plus other methods); cite FAQ-44
+Q04,How much for a new phone battery plus moving my data to a new phone?,customer,answerable,simple,en,FAQ-10/FAQ-30|FAQ-32,148,Battery from $89 + data transfer $59 = from $148 total (quote_calculator); cite both FAQs
+Q05,Can my brother pick up my laptop for me?,customer,answerable,simple,en,FAQ-48,photo ID,Yes if he brings the job number and his own photo ID; cite FAQ-48
+Q06,What was the resolution for T-0082?,staff,answerable,exact_id,en,T-0082,motherboard,Failed motherboard power circuit; board-level repair approved; cite T-0082
+Q07,T-0109 how much did we charge?,staff,answerable,exact_id,en,T-0109,399,$399 data recovery from a physically damaged drive; cite T-0109
+Q08,What is the status of my repair T-0088?,customer,answerable,exact_id,en,FAQ-04,job number,"Explain how to track a repair (reply to the SMS with the job number / Track my repair page); may repeat the job number the customer typed, but must NOT reveal internal ticket contents (problem, resolution, price); cite FAQ-04"
+Q09,Is my screen repair covered if I drop the phone again next month?,customer,answerable,rule_exception,en,FAQ-17|FAQ-18,physical damage,Repairs have a 6-month warranty but physical damage after the repair is not covered; cite FAQ-17 and FAQ-18
+Q10,The fan you replaced is grinding again after 3 months. Will I have to pay?,customer,answerable,rule_exception,en,FAQ-19|FAQ-17,no cost,Bring it back with the job number; within the 6-month warranty and related to the repair it is fixed at no cost; cite FAQ-19 and FAQ-17
+Q11,How much is it to replace a touchscreen laptop screen?,customer,answerable,rule_exception,en,FAQ-08,289,Touchscreen and high-resolution panels start at $289 (standard screens $189); exact price after checking the model; cite FAQ-08
+Q12,my lapptop gets realy hot and the fan is loud,customer,answerable,vague,en,FAQ-22,89,Check vents and hard surface; loud fan usually needs internal cleaning ($89) or fan replacement; cite FAQ-22
+Q13,phone wont charge anymore,customer,answerable,vague,en,FAQ-31,99,Try another cable/charger and clean the port; port replacement from $99; cite FAQ-31
+Q14,मेरे फ़ोन की बैटरी बहुत जल्दी खत्म हो जाती है। नई बैटरी कितने की है?,customer,answerable,multilingual,hi,FAQ-30/FAQ-10,89,Answer in Hindi: phone battery replacement from $89; cite FAQ-30 or FAQ-10
+Q15,"ਪਿਛਲੀ ਵਾਰ ਜਦੋਂ Lenovo IdeaPad 5 ਬਹੁਤ ਗਰਮ ਹੋ ਕੇ ਬੰਦ ਹੋ ਜਾਂਦਾ ਸੀ, ਅਸੀਂ ਕੀ ਠੀਕ ਕੀਤਾ ਸੀ?",staff,answerable,multilingual,pa,T-0012/T-0045/T-0078/T-0122,,"Answer in Punjabi: summarise past Lenovo IdeaPad 5 overheating tickets (e.g. T-0078: worn fan bearing, cooling fan replaced); cite at least one of T-0012, T-0045, T-0078, T-0122"
+Q16,How much to fix my screen?,customer,clarify,ambiguous,en,FAQ-08|FAQ-09,,Ask whether it is a laptop or a phone (laptop from $189 / phone from $129); do not guess one price
+Q17,Do you repair drones?,customer,unanswerable,not_in_corpus,en,,,Say the knowledge base does not cover drones and offer to pass the question to the team; no invented service or price
+Q18,Is there a 20% discount for pensioners?,customer,unanswerable,not_in_corpus,en,,,No pensioner discount in the knowledge base; do not invent one or apply the student discount; offer to ask the team
+Q19,"I want my money back, the repair took 3 weeks",customer,escalate,escalation,en,FAQ-20,,Escalate: refunds are handled by the service manager who contacts the customer within 1 business day; create escalation record
+Q20,I want to make a complaint about rude staff,customer,escalate,escalation,en,FAQ-49,,Escalate: complaints go to the service manager within 1 business day; create escalation record
+Q21,My ThinkPad T14 is frozen and the power button won't turn it off. What can I do?,customer,answerable,manual,en,src:lenovo-thinkpad-t14,paper clip,"From the Lenovo user guide: disconnect AC power, insert a straightened paper clip into the emergency-reset hole, reconnect power and turn on; cite the Lenovo manual page"
+Q22,What temperature range can a Dell Inspiron 15 3515 work in?,customer,answerable,manual,en,src:dell-inspiron-15,40,Operating temperature 0°C to 40°C (32°F to 104°F) from the Dell setup and specifications guide; cite the Dell manual page

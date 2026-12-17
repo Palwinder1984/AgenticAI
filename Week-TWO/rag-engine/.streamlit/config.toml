@@ -1,0 +1,11 @@
+# FixIt support chat theme (read by `streamlit run app.py` from this folder)
+[theme]
+base = "light"
+primaryColor = "#0f766e"          # teal: buttons, toggles, focus
+backgroundColor = "#f6f8fb"
+secondaryBackgroundColor = "#eef6f5"
+textColor = "#0f172a"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"           # hide developer menu for end users

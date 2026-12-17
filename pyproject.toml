@@ -15,7 +15,18 @@ name = "agentic-ai-apps"
 version = "0.1.0"
 description = "Mastering Agentic AI course workspace (shared environment)"
 requires-python = ">=3.12,<3.14"
-dependencies = []
+# Packages for the course demo folders that are NOT workspace members
+# (Week-TWO/Session2 has no licence, so it is git-ignored and kept local only).
+dependencies = [
+    "chromadb>=1.5.9",
+    "langchain-chroma>=1.1.0",
+    "langchain-neo4j>=0.9.0",
+    "neo4j>=6.2.0",
+    "openai>=2.41.0",
+    "pandas>=3.0.3",
+    "rich>=13.0",
+    "langsmith>=0.3.0",
+]
 
 [tool.uv]
 package = false

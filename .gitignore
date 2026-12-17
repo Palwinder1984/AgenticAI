@@ -24,3 +24,16 @@ Keys/
 *.pfx
 .env.*
 !.env.example
+
+# Course demo without a licence: keep local, never publish
+Week-TWO/Session2/
+
+# Manufacturer manuals: downloaded locally for the RAG corpus, not redistributed
+Week-TWO/rag-engine/corpora/support/manuals/*.pdf
+# Generated RAG data (vector stores, chunks, escalation and feedback logs)
+Week-TWO/rag-engine/data/
+
+# Local backup copies (made before edits): never commit
+*.backup.ipynb
+*.backup.py
+backup_before_*/

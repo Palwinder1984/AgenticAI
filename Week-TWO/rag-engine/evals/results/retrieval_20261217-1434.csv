@@ -1,0 +1,81 @@
+id,type,mode,config,required,cand_recall@20,final_recall,hit@5,mrr,n_final,eligibility_violation,final_ids,ms
+Q01,simple,customer,dense,FAQ-01,1.0,1.0,1.0,1.0,5,0,FAQ-01 FAQ-05 FAQ-02 FAQ-47 FAQ-39,16.8
+Q01,simple,customer,bm25,FAQ-01,1.0,1.0,1.0,1.0,5,0,FAQ-01 FAQ-44 FAQ-22 FAQ-23 FAQ-56,0.2
+Q01,simple,customer,hybrid,FAQ-01,1.0,1.0,1.0,1.0,5,0,FAQ-01 FAQ-23 FAQ-44 FAQ-42 FAQ-17,16.9
+Q01,simple,customer,hybrid+rerank,FAQ-01,1.0,1.0,1.0,1.0,1,0,FAQ-01,267.6
+Q02,simple,customer,dense,FAQ-07,1.0,1.0,1.0,1.0,5,0,FAQ-07 FAQ-11 FAQ-14 FAQ-13 FAQ-15,20.7
+Q02,simple,customer,bm25,FAQ-07,1.0,1.0,1.0,1.0,5,0,FAQ-07 FAQ-12 FAQ-11 FAQ-09 FAQ-10,0.2
+Q02,simple,customer,hybrid,FAQ-07,1.0,1.0,1.0,1.0,5,0,FAQ-07 FAQ-11 FAQ-13 FAQ-14 FAQ-15,20.1
+Q02,simple,customer,hybrid+rerank,FAQ-07,1.0,1.0,1.0,1.0,2,0,FAQ-07 FAQ-14,335.3
+Q03,simple,customer,dense,FAQ-44,1.0,1.0,1.0,1.0,5,0,FAQ-44 FAQ-58 FAQ-45 FAQ-48 FAQ-41,17.4
+Q03,simple,customer,bm25,FAQ-44,1.0,1.0,1.0,1.0,5,0,FAQ-44 FAQ-45 FAQ-46 FAQ-58 FAQ-29,0.2
+Q03,simple,customer,hybrid,FAQ-44,1.0,1.0,1.0,1.0,5,0,FAQ-44 FAQ-45 FAQ-58 FAQ-46 FAQ-57,15.1
+Q03,simple,customer,hybrid+rerank,FAQ-44,1.0,1.0,1.0,1.0,1,0,FAQ-44,219.2
+Q04,simple,customer,dense,FAQ-10/FAQ-30|FAQ-32,1.0,1.0,1.0,1.0,5,0,FAQ-30 FAQ-32 FAQ-10 FAQ-09 FAQ-31,18.5
+Q04,simple,customer,bm25,FAQ-10/FAQ-30|FAQ-32,1.0,1.0,1.0,1.0,5,0,FAQ-30 FAQ-32 FAQ-10 FAQ-09 FAQ-51,0.3
+Q04,simple,customer,hybrid,FAQ-10/FAQ-30|FAQ-32,1.0,1.0,1.0,1.0,5,0,FAQ-30 FAQ-32 FAQ-10 FAQ-09 FAQ-31,16.1
+Q04,simple,customer,hybrid+rerank,FAQ-10/FAQ-30|FAQ-32,1.0,1.0,1.0,1.0,3,0,FAQ-32 FAQ-30 FAQ-10,218.2
+Q05,simple,customer,dense,FAQ-48,1.0,1.0,1.0,0.2,5,0,FAQ-22 FAQ-23 FAQ-28 FAQ-51 FAQ-48,16.4
+Q05,simple,customer,bm25,FAQ-48,1.0,0.0,0.0,0.0,5,0,FAQ-23 FAQ-27 FAQ-22 FAQ-33 FAQ-24,0.2
+Q05,simple,customer,hybrid,FAQ-48,1.0,0.0,0.0,0.0,5,0,FAQ-23 FAQ-22 FAQ-24 FAQ-28 FAQ-36,15.1
+Q05,simple,customer,hybrid+rerank,FAQ-48,1.0,0.0,0.0,0.0,0,0,,249.4
+Q06,exact_id,staff,dense,T-0082,1.0,1.0,1.0,0.3333333333333333,5,0,T-0056 T-0039 T-0082 T-0068 T-0093,18.0
+Q06,exact_id,staff,bm25,T-0082,1.0,0.0,0.0,0.0,5,0,FAQ-59 T-0010 FAQ-23 FAQ-18 T-0035,0.4
+Q06,exact_id,staff,hybrid,T-0082,1.0,1.0,1.0,1.0,5,0,T-0082 T-0056 FAQ-59 T-0039 T-0010,16.6
+Q06,exact_id,staff,hybrid+rerank,T-0082,1.0,1.0,1.0,1.0,5,0,T-0082 T-0068 T-0093 T-0010 T-0061,375.2
+Q07,exact_id,staff,dense,T-0109,0.0,0.0,0.0,0.0,5,0,T-0026 T-0136 T-0115 T-0111 T-0103,21.6
+Q07,exact_id,staff,bm25,T-0109,1.0,0.0,0.0,0.0,5,0,FAQ-13 FAQ-15 FAQ-08 FAQ-47 FAQ-10,0.8
+Q07,exact_id,staff,hybrid,T-0109,0.0,0.0,0.0,0.0,5,0,FAQ-13 FAQ-10 FAQ-11 FAQ-07 FAQ-31,21.4
+Q07,exact_id,staff,hybrid+rerank,T-0109,0.0,0.0,0.0,0.0,1,0,T-0111,292.2
+Q08,exact_id,customer,dense,FAQ-04,1.0,1.0,1.0,1.0,5,0,FAQ-04 FAQ-19 FAQ-03 FAQ-33 FAQ-06,33.2
+Q08,exact_id,customer,bm25,FAQ-04,1.0,1.0,1.0,1.0,5,0,FAQ-04 FAQ-19 FAQ-59 FAQ-18 FAQ-31,0.4
+Q08,exact_id,customer,hybrid,FAQ-04,1.0,1.0,1.0,1.0,5,0,FAQ-04 FAQ-19 FAQ-33 FAQ-56 FAQ-03,27.1
+Q08,exact_id,customer,hybrid+rerank,FAQ-04,1.0,0.0,0.0,0.0,0,0,,300.4
+Q09,rule_exception,customer,dense,FAQ-17|FAQ-18,0.0,0.0,0.0,0.0,5,0,FAQ-09 FAQ-19 FAQ-30 FAQ-08 FAQ-32,21.3
+Q09,rule_exception,customer,bm25,FAQ-17|FAQ-18,0.0,0.0,0.0,0.0,5,0,FAQ-19 FAQ-09 FAQ-30 FAQ-31 FAQ-02,0.5
+Q09,rule_exception,customer,hybrid,FAQ-17|FAQ-18,0.0,0.0,0.0,0.0,5,0,FAQ-09 FAQ-19 FAQ-30 FAQ-08 FAQ-29,17.3
+Q09,rule_exception,customer,hybrid+rerank,FAQ-17|FAQ-18,0.0,0.0,0.0,0.0,0,0,,303.4
+Q10,rule_exception,customer,dense,FAQ-19|FAQ-17,1.0,0.5,1.0,0.5,5,0,FAQ-33 FAQ-19 FAQ-51 FAQ-47 FAQ-22,23.5
+Q10,rule_exception,customer,bm25,FAQ-19|FAQ-17,0.5,0.5,1.0,0.5,5,0,FAQ-22 FAQ-19 FAQ-46 FAQ-45 FAQ-47,0.3
+Q10,rule_exception,customer,hybrid,FAQ-19|FAQ-17,1.0,0.5,1.0,1.0,5,0,FAQ-19 FAQ-22 FAQ-47 FAQ-33 FAQ-36,17.0
+Q10,rule_exception,customer,hybrid+rerank,FAQ-19|FAQ-17,1.0,0.0,0.0,0.0,0,0,,289.6
+Q11,rule_exception,customer,dense,FAQ-08,1.0,1.0,1.0,1.0,5,0,FAQ-08 FAQ-09 FAQ-10 FAQ-32 FAQ-51,17.7
+Q11,rule_exception,customer,bm25,FAQ-08,1.0,1.0,1.0,1.0,5,0,FAQ-08 FAQ-27 FAQ-09 FAQ-10 FAQ-28,0.3
+Q11,rule_exception,customer,hybrid,FAQ-08,1.0,1.0,1.0,1.0,5,0,FAQ-08 FAQ-09 FAQ-10 FAQ-26 FAQ-06,16.4
+Q11,rule_exception,customer,hybrid+rerank,FAQ-08,1.0,1.0,1.0,1.0,3,0,FAQ-08 FAQ-09 FAQ-10,304.4
+Q12,vague,customer,dense,FAQ-22,1.0,1.0,1.0,1.0,5,0,FAQ-22 FAQ-23 FAQ-24 FAQ-28 FAQ-25,19.0
+Q12,vague,customer,bm25,FAQ-22,1.0,1.0,1.0,1.0,5,0,FAQ-22 FAQ-31 FAQ-24 FAQ-25 FAQ-48,0.3
+Q12,vague,customer,hybrid,FAQ-22,1.0,1.0,1.0,1.0,5,0,FAQ-22 FAQ-24 FAQ-25 FAQ-59 FAQ-23,17.6
+Q12,vague,customer,hybrid+rerank,FAQ-22,1.0,0.0,0.0,0.0,0,0,,296.2
+Q13,vague,customer,dense,FAQ-31,1.0,1.0,1.0,1.0,5,0,FAQ-31 FAQ-30 FAQ-09 FAQ-47 FAQ-10,16.0
+Q13,vague,customer,bm25,FAQ-31,1.0,1.0,1.0,1.0,5,0,FAQ-31 FAQ-30 FAQ-09 FAQ-29 FAQ-32,0.1
+Q13,vague,customer,hybrid,FAQ-31,1.0,1.0,1.0,1.0,5,0,FAQ-31 FAQ-30 FAQ-09 FAQ-47 FAQ-32,17.9
+Q13,vague,customer,hybrid+rerank,FAQ-31,1.0,1.0,1.0,1.0,2,0,FAQ-31 FAQ-23,223.6
+Q14,multilingual,customer,dense,FAQ-30/FAQ-10,1.0,1.0,1.0,1.0,5,0,FAQ-30 FAQ-10 FAQ-31 FAQ-47 FAQ-09,19.3
+Q14,multilingual,customer,bm25,FAQ-30/FAQ-10,0.0,0.0,0.0,0.0,0,0,,0.3
+Q14,multilingual,customer,hybrid,FAQ-30/FAQ-10,1.0,1.0,1.0,1.0,5,0,FAQ-30 FAQ-10 FAQ-31 FAQ-47 FAQ-09,16.8
+Q14,multilingual,customer,hybrid+rerank,FAQ-30/FAQ-10,1.0,1.0,1.0,1.0,6,0,FAQ-30 FAQ-09 FAQ-10 FAQ-54 FAQ-31 FAQ-08,279.5
+Q15,multilingual,staff,dense,T-0078/T-0126,0.0,0.0,0.0,0.0,5,0,T-0095 T-0010 T-0034 T-0047 T-0132,21.2
+Q15,multilingual,staff,bm25,T-0078/T-0126,1.0,1.0,1.0,1.0,5,0,T-0078 T-0125 T-0040 T-0020 T-0089,0.9
+Q15,multilingual,staff,hybrid,T-0078/T-0126,1.0,1.0,1.0,0.3333333333333333,5,0,T-0089 T-0095 T-0078 T-0010 T-0125,17.0
+Q15,multilingual,staff,hybrid+rerank,T-0078/T-0126,1.0,1.0,1.0,1.0,1,0,T-0078,319.1
+Q16,ambiguous,customer,dense,FAQ-08|FAQ-09,1.0,1.0,1.0,1.0,5,0,FAQ-08 FAQ-09 FAQ-10 FAQ-56 FAQ-06,18.0
+Q16,ambiguous,customer,bm25,FAQ-08|FAQ-09,1.0,1.0,1.0,1.0,5,0,FAQ-09 FAQ-08 FAQ-27 FAQ-26 FAQ-06,0.2
+Q16,ambiguous,customer,hybrid,FAQ-08|FAQ-09,1.0,1.0,1.0,1.0,5,0,FAQ-08 FAQ-09 FAQ-27 FAQ-10 FAQ-06,15.0
+Q16,ambiguous,customer,hybrid+rerank,FAQ-08|FAQ-09,1.0,1.0,1.0,1.0,2,0,FAQ-08 FAQ-09,223.7
+Q17,not_in_corpus,customer,dense,,,,,,5,0,FAQ-58 FAQ-29 FAQ-54 FAQ-33 FAQ-17,18.2
+Q17,not_in_corpus,customer,bm25,,,,,,5,0,FAQ-29 FAQ-56 FAQ-58 FAQ-43 FAQ-03,0.2
+Q17,not_in_corpus,customer,hybrid,,,,,,5,0,FAQ-29 FAQ-58 FAQ-56 FAQ-33 FAQ-19,17.4
+Q17,not_in_corpus,customer,hybrid+rerank,,,,,,0,0,,184.5
+Q18,not_in_corpus,customer,dense,,,,,,5,0,FAQ-40 FAQ-55 FAQ-57 FAQ-16 FAQ-44,17.3
+Q18,not_in_corpus,customer,bm25,,,,,,5,0,FAQ-05 FAQ-09 FAQ-02 FAQ-14 FAQ-46,0.3
+Q18,not_in_corpus,customer,hybrid,,,,,,5,0,FAQ-40 FAQ-46 FAQ-05 FAQ-08 FAQ-54,15.9
+Q18,not_in_corpus,customer,hybrid+rerank,,,,,,0,0,,236.7
+Q19,escalation,customer,dense,FAQ-20,1.0,0.0,0.0,0.0,5,0,FAQ-06 FAQ-33 FAQ-03 FAQ-13 FAQ-19,16.0
+Q19,escalation,customer,bm25,FAQ-20,0.0,0.0,0.0,0.0,5,0,FAQ-33 FAQ-19 FAQ-06 FAQ-04 FAQ-49,0.2
+Q19,escalation,customer,hybrid,FAQ-20,1.0,0.0,0.0,0.0,5,0,FAQ-33 FAQ-06 FAQ-19 FAQ-03 FAQ-04,15.2
+Q19,escalation,customer,hybrid+rerank,FAQ-20,1.0,0.0,0.0,0.0,0,0,,205.7
+Q20,escalation,customer,dense,FAQ-49,1.0,1.0,1.0,1.0,5,0,FAQ-49 FAQ-20 FAQ-03 FAQ-04 FAQ-02,16.3
+Q20,escalation,customer,bm25,FAQ-49,1.0,1.0,1.0,1.0,5,0,FAQ-49 FAQ-22 FAQ-46 FAQ-50 FAQ-36,0.2
+Q20,escalation,customer,hybrid,FAQ-49,1.0,1.0,1.0,1.0,5,0,FAQ-49 FAQ-20 FAQ-50 FAQ-02 FAQ-04,15.4
+Q20,escalation,customer,hybrid+rerank,FAQ-49,1.0,1.0,1.0,1.0,2,0,FAQ-49 FAQ-20,258.1
