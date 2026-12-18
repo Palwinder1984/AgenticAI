@@ -38,6 +38,17 @@ Week-TWO/rag-engine/data/
 *.backup.py
 backup_before_*/
 
-# Tool-generated skill links (point into .venv): never commit
+# AI coding tool folders (skill links, local settings): never commit
 .agents/
 .claude/
+.codex/
+.cursor/
+.copilot/
+
+# Windows / macOS / Dropbox clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+*conflicted copy*
+.dropbox
+.dropbox.attr
