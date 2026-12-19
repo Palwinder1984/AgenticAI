@@ -1,15 +1,13 @@
-# Device manuals (Project A)
+# Laptop manuals (public PDFs, not committed)
 
-Download 6 to 8 public user guides (PDF) from the manufacturers' support sites and save them here, for example:
+Save these 4 public user guides here (download from the manufacturers' support sites):
 
-- Lenovo ThinkPad T14 user guide
-- Lenovo IdeaPad 5 user guide
-- HP Pavilion 15 user guide
-- HP EliteBook 840 user guide
-- Dell Inspiron 15 setup and specifications / owner's manual
-- Dell Latitude 5420 owner's manual
-- ASUS VivoBook 15 e-manual
-- Acer Aspire 5 user manual
+| File name | Manual |
+|---|---|
+| `dell-inspiron-15.pdf` | Dell Inspiron 15 3515 |
+| `dell-latitude-15.pdf` | Dell Latitude 3520 |
+| `hp-laptop-user-guide.pdf` | HP Laptop User Guide |
+| `lenovo-thinkpad-t14.pdf` | Lenovo ThinkPad T14 user guide |
 
-Name files simply, e.g. `lenovo-thinkpad-t14.pdf`. These names become citations like [lenovo-thinkpad-t14 p.34].
-Manuals are public documents used for a private course project; keep them out of GitHub if a manufacturer's terms say so (they are small to re-download).
+The file name becomes the citation, e.g. `[lenovo-thinkpad-t14 p.34]`.
+The PDFs are git-ignored; the bot still runs without them (FAQs and tickets only).
