@@ -47,4 +47,5 @@ members = [
     "Playground",
     "Week-TWO/rag-engine",
     "Week-TWO/Session1",
+    "Week-THREE/fixit-agents",
 ]

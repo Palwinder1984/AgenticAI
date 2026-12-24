@@ -9,6 +9,10 @@ __pycache__/
 **/.env
 .ipynb_checkpoints/
 
+# FixIt conversation checkpoints and SQLite sidecar files
+/Week-THREE/fixit-agents/data/checkpoints.sqlite
+/Week-THREE/fixit-agents/data/checkpoints.sqlite-*
+
 # Old per-project envs moved aside (safe to delete)
 _to_delete/
 

@@ -1,0 +1,46 @@
+[
+  {
+    "ref": "FX-1001",
+    "customer_name": "Alex Moreno",
+    "phone": "0400 111 201",
+    "device": "Dell Inspiron 15",
+    "service": "laptop_screen",
+    "slot_id": "S-0001",
+    "status": "in_repair",
+    "idempotency_key": "seed-FX-1001",
+    "created_at": "2026-12-20T10:00:00"
+  },
+  {
+    "ref": "FX-1002",
+    "customer_name": "Mia Chen",
+    "phone": "0400 111 202",
+    "device": "iPhone 13",
+    "service": "phone_screen_iphone",
+    "slot_id": "S-0003",
+    "status": "waiting_parts",
+    "idempotency_key": "seed-FX-1002",
+    "created_at": "2026-12-20T10:00:00"
+  },
+  {
+    "ref": "FX-1003",
+    "customer_name": "Jordan Patel",
+    "phone": "0400 111 203",
+    "device": "HP Pavilion 15",
+    "service": "virus_removal",
+    "slot_id": "S-0006",
+    "status": "ready",
+    "idempotency_key": "seed-FX-1003",
+    "created_at": "2026-12-20T10:00:00"
+  },
+  {
+    "ref": "FX-1004",
+    "customer_name": "Sofia Rossi",
+    "phone": "0400 111 204",
+    "device": "Lenovo ThinkPad T14",
+    "service": "laptop_battery",
+    "slot_id": "S-0010",
+    "status": "booked",
+    "idempotency_key": "seed-FX-1004",
+    "created_at": "2026-12-20T10:00:00"
+  }
+]

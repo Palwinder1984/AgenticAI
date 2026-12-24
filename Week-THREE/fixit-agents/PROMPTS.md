@@ -1,0 +1,168 @@
+# Vibe-coding prompt log: FixIt Agents (Week 3)
+
+*The handout asks for "prompts you used during vibe coding" in the Google Doc. This file logs each prompt I gave my AI coding assistant (Claude), what it produced, and what I changed. Prompts are lightly cleaned up from what I typed.*
+
+**Tool used:** Claude (chat with access to my project folder). **Track:** 2 (LangChain + LangGraph).
+
+---
+
+## Phase 0: Choosing and designing the project
+
+### P0.1: Pick the use case
+> I'm doing the Week 3 project "Build Your AI Agent". Compare the 6 suggested use cases with extending my own Week 2 FixIt Support Bot into an agent. Recommend one for a senior .NET/Python developer with a deadline of Sunday.
+
+**Result:** Recommended "FixIt Multi-Agent (own use case)". It reuses my Week 2 hybrid RAG and price list, and it has real write actions (bookings) that need human approval.
+**My decision:** Chose FixIt (bring your own use case), Track 2.
+
+### P0.2: Fill in the agent framework
+> Write DESIGN.md for FixIt using the handout's one-liner and the 9-field framework. Include tools marked read/write, memory, "never do" rules, human-in-the-loop, failure handling and how I'll measure success. Use the router + specialists pattern from Week 3 Session 1, following MINT.
+
+**Result:** `DESIGN.md`: one-liner, framework table, architecture diagram, 7 tools, build plan.
+
+### P0.3: Add MCP
+> I think MCP (client/server in Python) may be part of this week's project. Add an MCP layer to the design.
+
+**Result:** An MCP section (FastMCP server + `langchain-mcp-adapters` client, stdio → HTTP).
+
+### P0.4: Check against the new handout
+> The December handout is here: [link]. Compare it with DESIGN.md and update what changed.
+
+**Result:** The new handout makes MCP optional, adds a new submission form, requires the doc to list vibe-coding prompts and the video to show the AI tools, and says Nebius "may" be used. DESIGN.md checklist updated; MCP marked optional (step 4b).
+**Learning:** Re-check requirements when the official handout lands. My earlier assumption (MCP required) was wrong.
+
+---
+
+## Phase 1: Step 1, data + tools + tests
+
+### P1.1: Scaffold, data and tools
+> Let's start step 1. Scaffold `Week-THREE/fixit-agents` as a uv workspace member. Create fictional data: a technician diary (`slots.json`, following FAQ-01 opening hours, closed Sundays and New Year's Day) and a few starting bookings (`bookings.json`). Write the 7 tools as plain Python functions: reuse the Week 2 PRICE_LIST and quote_calculator, design tools around what people want (not API calls), return errors the agent can recover from, check the phone number before showing a booking status, and make create_booking idempotent. Add pytest tests, including a simulated timeout where the booking is saved but the reply is lost.
+
+**Result:**
+- `scripts/make_data.py` → 84 slots (Mon 29 Dec – Sat 16 Jan) and 4 bookings (FX-1001…1004), all fictional.
+- `fixit/store.py`: JSON store with atomic writes.
+- `fixit/tools.py`: the 7 tools plus `find_booking_by_key` (check status before retrying).
+- `tests/`: **16 tests pass**: pricing, quote maths, slot filtering, privacy (a wrong phone looks the same as "not found"), idempotency, timeout then check before retrying, validation.
+
+**Design choices I made / kept:**
+- Prices only come from the Week 2 `PRICE_LIST`. One source of truth, so the model can't invent prices.
+- "Wrong phone" and "booking doesn't exist" return the **same** error, so nobody can probe other customers' bookings.
+- Failure injection (`FIXIT_SIMULATE_TIMEOUT=1`) lets me show error recovery in the video.
+
+### P1.2: Rules for the coding agent
+> I'll paste the next prompts into Codex in VS Code. Write an AGENTS.md so Codex knows my project rules.
+
+**Result:**
+- Root `AGENTS.md`: workspace rules (never plain `uv sync`, keys only in `.env`, fictional data, don't touch the course demo folders, don't commit). Also fixed an old line that told agents to run plain `uv sync`.
+- `fixit-agents/AGENTS.md`: the design summary, tool rules (prices only from PRICE_LIST, approval before `create_booking`, check before retrying), commands, and a "definition of done" (tests pass, README ticked, prompt logged here).
+
+**Learning:** an AI coding agent only knows what's in the repo, so put the rules in a file it reads automatically.
+
+---
+
+## Next prompts (ready to use)
+
+### P2: Specialist agents
+> Step 2: wrap the tools with LangChain `@tool` (keep the docstrings as the tool descriptions, since they're the model's "manual"). Build 3 specialist agents with `create_agent`: Support (search_support_docs, ask_human), Quote (get_price, quote_calculator) and Booking (find_free_slots, get_repair_status, create_booking, ask_human). Write a short system prompt for each with its "never do" rules. Use OpenRouter gpt-4o-mini from the root .env for now. Add a quick script that runs one test question per agent.
+
+### P3: Router graph
+> Step 3: build the LangGraph graph: escalation_check (regex for refund/complaint/legal → handoff) → router (structured output: route, reason, confidence) using a **Nebius Token Factory** model → support / quote / booking / fallback → END. Low router confidence goes to fallback. Add a tool-call budget of 6 per turn and a 30-second deadline.
+
+### P4: Human approval + memory + safe retries
+> Step 4: put a LangGraph `interrupt()` before create_booking that shows a summary (device, service, price, slot) and accepts approve / edit / cancel. Add a SQLite checkpointer so a conversation survives a restart (thread_id per chat). On BookingTimeout, call find_booking_by_key before retrying, so it never double-books.
+
+### P4b (optional): MCP
+> Optional: expose the tools from a FastMCP server (`fixit_mcp_server.py`, stdio) and load them in the agents with `MultiServerMCPClient`. Keep the approval interrupt in the graph.
+
+### P5: Streamlit
+> Step 5: build a Streamlit chat (customer / staff mode switch). Reuse the look of my Week 2 app. Stream replies, show the approval card with Approve / Edit / Cancel buttons when the graph is interrupted, and show booking references and citations.
+
+### P6: Evals
+> Step 6: write 20 scripted conversations (questions, quotes, bookings, status checks, refund escalation, a missing date, a timeout) and a runner that reports task completion, routing accuracy, approval gate fired on every write, zero double bookings and p95 latency. Turn on LangSmith tracing.
+
+### P7: Submission
+> Step 7: draft the Google Doc (overview, datasets, the prompts from PROMPTS.md, iterations, learnings, architecture diagram) and a 5-minute video script that shows a happy path, an approval, an error recovery and how I used AI coding tools.
+
+---
+
+## Iterations and learnings (fill in as I go)
+
+| # | What I tried | What happened | What I changed |
+|---|---|---|---|
+| 1 | Assumed MCP was required | December handout made it optional | Moved MCP to optional step 4b (MINT) |
+| 2 | | | |
+
+---
+
+## Phase 2: Specialist agents
+
+### P2.1: Build the three specialists
+> Read `Week-THREE/fixit-agents/AGENTS.md`, `DESIGN.md` and `fixit/tools.py` first. Then do step 2: wrap the tools with LangChain `@tool` (keep the docstrings as the tool descriptions, since they're the model's "manual"). Build 3 specialist agents with `create_agent`: Support (search_support_docs, ask_human), Quote (get_price, quote_calculator) and Booking (find_free_slots, get_repair_status, create_booking, ask_human). Write a short system prompt for each with its "never do" rules. Use OpenRouter gpt-4o-mini from the root .env for now. Add a quick script that runs one test question per agent.
+
+**Tool used:** Codex.
+**Result:** Added seven LangChain tool adapters, three least-privilege specialist agents using OpenRouter `openai/gpt-4o-mini`, focused safety prompts, unit tests, and a read-only live smoke script.
+
+### P2.2: Security review: moved mode and idempotency key from the LLM into code
+
+> Review fixes for step 2 before step 3 (follow AGENTS.md):
+>
+> 1. **Mode in code, not the model:** remove `mode` from the `search_support_docs` LangChain tool's arguments. `create_specialist_agents(model=None, mode="customer")` builds the support tool with that mode fixed (closure). Validate mode is "customer" or "staff".
+> 2. **Idempotency key in code:** remove `idempotency_key` from the `create_booking` LangChain tool's arguments. Build it in the wrapper from the inputs (digits of phone + slot_id + service), so the same request always gives the same key.
+> 3. **Timeout recovery:** in the `create_booking` wrapper, catch `BookingTimeout`, call `find_booking_by_key(key)`. If found, return it with `"recovered_after_timeout": True`. If not, return `{"ok": False, "error": "booking service timed out", "hint": "Tell the customer to try again shortly; nothing was booked."}`.
+> 4. Tests:
+>    - the support tool's schema has no `mode`, and customer mode can't return internal docs (mock `retrieve`)
+>    - the `create_booking` tool's schema has no `idempotency_key`
+>    - the same inputs give the same key, with no second booking
+>    - `FIXIT_SIMULATE_TIMEOUT=1` → recovered, with exactly one booking
+> 5. Log this prompt in PROMPTS.md (iteration: "Security review: moved mode and idempotency key from the LLM into code").
+
+**Tool used:** Codex.
+**Result:** Bound support mode in application code, derived booking keys in the adapter, and added regression tests for document visibility, duplicate requests, and both timeout outcomes.
+
+### P3.1: Router model fallback and specialist provider
+
+> **router:** structured output `Route(route, reason, confidence)`. Model order: **Nebius** (`NEBIUS_API_KEY`, `NEBIUS_BASE_URL`, `NEBIUS_MODEL`) → if the key is empty or the call fails (e.g. 402 "credit_balance_exhausted"), use **OpenAI `gpt-4o-mini`** (`OPENAI_API_KEY`). Record `router_model_used` in state. Also add a setting `LLM_PROVIDER=openai|openrouter` (default openai) so the specialist agents use OpenAI too.
+
+**Tool used:** Codex.
+**Result:** Added a structured router node with Nebius-to-OpenAI fallback and state tracking, plus configurable specialist providers with OpenAI as the default.
+
+### P3.2: Finish the dispatcher and isolate FixIt model settings
+
+> Two things to finish step 3 (follow AGENTS.md):
+>
+> 1. **Don't share env names with Week 2.** The root .env is shared and `LLM_PROVIDER` / `LLM_MODEL` belong to `Week-TWO/rag-engine`. In fixit, read **`FIXIT_LLM_PROVIDER`** (openai | openrouter, default openai) and **`FIXIT_LLM_MODEL`** (default gpt-4o-mini) instead. Add both to `.env.example` and update the tests.
+> 2. **Build the full graph in `fixit/graph.py`:** START → escalation_check (refund/complaint/legal regex → handoff → END) → router → support | quote | booking | fallback → END. Specialists are the step-2 agents built once per mode from state. Limits: max 6 tool calls per turn, a 30 s deadline, `recursion_limit`; a limit hit means a polite handoff, not a crash. Add `ask(message, mode="customer", thread_id=None)` returning reply, route, confidence, router_model_used, tools_called and latency_ms. Tests with fake models for each route, refund→handoff (router not called), low confidence→fallback and the tool limit. Add `scripts/smoke_graph.py` with 5 live questions. No checkpointer or interrupt yet. Update the README and PROMPTS.md.
+
+**Tool used:** Codex.
+**Result:** Isolated FixIt model settings, wired the full dispatcher and per-turn limits, and added fake-model tests and a five-question live smoke script.
+
+### P4.1 Human approval, memory and safe retries
+
+> Read AGENTS.md first. Step 4: human approval, memory and safe retries.
+>
+> 1. **Memory:** add a SQLite checkpointer (`langgraph-checkpoint-sqlite`, file `data/checkpoints.sqlite`, git-ignored) to the graph. Messages accumulate per `thread_id` (`add_messages`), so follow-ups like "book the first one" work. `ask()` uses the thread_id. Each new turn gets its own 30 s deadline and tool budget.
+> 2. **Approval before writes:** turn booking writes back on, but with LangChain's `HumanInTheLoopMiddleware` (`interrupt_on={"create_booking": {"allowed_decisions": ["approve","edit","reject"]}}`) on the booking agent, so the run pauses before `create_booking` executes. Waiting for a human must not count against the 30 s deadline.
+>    - `ask()` returns `status: "needs_approval"` plus a summary (customer, device, service + price from PRICE_LIST, slot date/time).
+>    - Add `resume(thread_id, decision, edits=None)`. On approve it books; on edit it books with the edited args; on reject it doesn't book and replies politely.
+> 3. **ask_human** becomes a real `interrupt()` returning `status: "needs_input"` with the question; the answer comes back through `resume`.
+> 4. Add `chargeback|ACCC|consumer affairs` to the escalation regex.
+> 5. **Tests (fake models):**
+>    - booking pauses before the write and nothing is written yet
+>    - approve → exactly one booking
+>    - reject → no booking
+>    - edit → booked with the new slot
+>    - restart (new graph, same sqlite file) → the conversation is remembered
+>    - a timeout during booking → recovered, no double booking
+>    - the approval gate fires on 100% of create_booking calls
+> 6. Update `scripts/smoke_graph.py` with one full booking conversation: free slots → "book the first one for Test User 0400 999 000, Dell Latitude battery" → approve → reference shown. Use a temp data dir so `data/` stays clean.
+> 7. Add `data/checkpoints.sqlite` to .gitignore. Update the README and PROMPTS.md.
+
+**Tool used:** Codex.
+**Result:** Added SQLite thread memory, booking review and clarification pauses, safe resume and timeout recovery, and a live booking smoke test that uses temporary data.
+
+### P4.2 Warm retrieval before timing and format quotes
+
+> 8. In `smoke_graph.py` and later the app, call `retrieve.warm_up()` once **before** the timed turns, so model loading never counts against the 30 s deadline.
+> 9. Quote agent prompt: when `starts_at` is true, say **"from $X"**, always add "AUD incl. GST", and cite the FAQ source in brackets, e.g. `[FAQ-10]`. Add a test with a fake model that checks the quote reply contains "from" and the FAQ id.
+
+**Tool used:** Codex.
+**Result:** Made retrieval warm-up automatic in the smoke runner, documented the app's startup hook, and added quote formatting instructions and fake-model coverage.
