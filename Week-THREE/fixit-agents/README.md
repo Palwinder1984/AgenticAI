@@ -8,7 +8,7 @@ All data is fictional.
 
 - [x] Step 1: data (`data/`), the 7 tools (`fixit/tools.py`), unit tests (`tests/`)
 - [x] Step 2: specialist agents · [x] 3: router graph · [x] 4: approval + checkpointer
-- [x] 5: Streamlit · [ ] 6: evals · [ ] 7: doc + video
+- [x] 5: Streamlit · [x] 6: evals · [ ] 7: doc + video
 
 `fixit.graph.ask(message, mode="customer", thread_id=None)` adds a message
 and returns `status`, `thread_id`, `reply`, `route`, `confidence`,
@@ -94,7 +94,7 @@ Each scenario starts with newly generated fictional bookings, slots and a SQLite
 checkpoint in a temporary directory. A configured `LANGSMITH_API_KEY` enables
 tracing for this run in the `fixit-agents` project. Retrieval warms before timing.
 Reports in `evals/results/` include a timestamped CSV and Markdown summary.
-`summary.md` shows the latest run. Use a new label after a prompt change to keep
+[`summary.md`](evals/results/summary.md) shows the latest run. Use a new label after a prompt change to keep
 the two runs easy to compare. The runner exits nonzero if completion is below
 80%, no booking writes were observed, or an approval, duplicate or privacy
 check fails.

@@ -6,6 +6,8 @@
 
 My agent helps **FixIt customers and front-desk staff** **get a repair quote, book a repair slot and check a repair's status** in **a web chat (Streamlit)**, replacing **phone calls and manual diary lookups (about 10 minutes per enquiry)**. It **answers questions, prices repairs and finds free slots** on its own using **7 tools**, hands off to a human **before any booking is created or changed, and when evidence is missing or the customer asks for a refund or complaint**, and I'll know it works when **a customer can go from question to confirmed booking in under 3 minutes**, with **at least 8 of 10 test conversations completed correctly**.
 
+The [verified live run](evals/results/20261224T043503922955Z-verified.summary.md) completed **20/20 scenarios (100%, target 80%)**, correctly routed **22/22 user turns**, and gated **3/3 booking writes**. It recorded **zero double bookings and zero detected privacy leaks**, with **3,188 ms p50** and **6,860 ms p95** latency. The router used OpenAI `gpt-4o-mini` for 19 turns and was skipped for three handoffs.
+
 ## Framework
 
 | Field | Decision |

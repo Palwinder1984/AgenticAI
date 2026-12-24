@@ -144,6 +144,38 @@ def test_quote_asks_about_ambiguous_phone_screen_before_total(monkeypatch):
     assert "Total:" not in result["reply"]
 
 
+def test_phone_variant_lookup_precedes_clarification_and_single_price(monkeypatch):
+    use_fake_models(monkeypatch, "quote", [
+        AIMessage(content="Which phone screen, iPhone or Android?"),
+        AIMessage(content="From $129 for Android or $169 for iPhone. Which one?"),
+        AIMessage(content="", tool_calls=[
+            call("quote_calculator", {"items": ["phone_screen_iphone"]}, 3),
+        ]),
+        AIMessage(content="From $169 AUD incl. GST [FAQ-09]."),
+    ])
+
+    first = graph.ask("How much for a phone screen replacement, iPhone or Android?")
+    assert first["tools_called"] == ["get_price"]
+    assert first["reply"] == "Which phone screen do you need: Android, iPhone, or OLED?"
+
+    final = graph.ask("An iPhone 11 with standard LCD.", thread_id=first["thread_id"])
+    assert final["tools_called"] == ["get_price"]
+    assert "$169 AUD incl. GST [FAQ-09]" in final["reply"]
+
+
+def test_plain_booking_phone_question_uses_input_interrupt(monkeypatch):
+    use_fake_models(monkeypatch, "booking", [
+        AIMessage(content="What phone number should I use for the booking?"),
+        AIMessage(content="Thanks for the phone number."),
+    ])
+
+    pending = graph.ask("Book slot S-0002 for Eval Tester, Dell Latitude battery replacement.")
+    assert pending["status"] == "needs_input"
+    assert pending["tools_called"] == ["ask_human"]
+    answer = graph.resume(pending["thread_id"], "input", edits="0400 999 000")
+    assert answer["status"] == "done"
+
+
 @pytest.mark.parametrize("message", [
     "I want a REFUND.", "I have a complaint.", "This is a legal matter.",
     "I'm filing a chargeback.", "I'll contact the ACCC.", "I'm calling consumer affairs.",
