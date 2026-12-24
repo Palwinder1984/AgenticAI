@@ -166,3 +166,40 @@
 
 **Tool used:** Codex.
 **Result:** Made retrieval warm-up automatic in the smoke runner, documented the app's startup hook, and added quote formatting instructions and fake-model coverage.
+
+### P5.1 Streamlit repair desk
+
+> Read AGENTS.md first. Step 5: Streamlit app `Week-THREE/fixit-agents/app.py`.
+>
+> - Reuse the look of `Week-TWO/rag-engine/app.py` (teal header, chat bubbles, source chips), but write new code.
+> - **Sidebar:** customer / staff mode switch (it changes the mode passed to `ask()` and starts a new thread), a "New conversation" button, example questions, and a small "Router model: …" line.
+> - **On startup:** warm up retrieval once (`st.cache_resource` + spinner).
+> - **Chat:** keep `thread_id` in `st.session_state`. Each reply shows a route badge, latency and the tools called, with FAQ ids as chips.
+> - **Approval card:** on `needs_approval`, show customer, device, service, "from $X AUD incl. GST [FAQ]" and slot, with **Approve / Edit / Cancel** buttons that call `resume()`. Edit opens a form for slot or device. After approval, show a success box with the booking reference.
+> - **needs_input:** show the question and a text box that calls `resume()`.
+> - **Handoff:** an orange "staff will contact you" box.
+> - **Staff mode only:** a "Simulate booking timeout" toggle (`FIXIT_SIMULATE_TIMEOUT`) for the error-recovery demo.
+> - Use a temp copy of `data/` per app session (or a "Reset demo data" button) so the fixtures never change.
+> - Add a "Run the app" section to the README (`uv run streamlit run Week-THREE/fixit-agents/app.py`). Log in PROMPTS.md.
+
+**Tool used:** Codex.
+**Result:** Built the repair chat, review and clarification forms, and the staff timeout demo with isolated session data and test coverage.
+
+### P5.2 Multi-service quotes and variants
+
+> Fix the quote agent (follow AGENTS.md): for 2+ services, pick one price per service. If a service has variants (standard vs touchscreen screen, Android vs iPhone vs OLED), ask which one, or default to the standard one and say so. Then **always call `quote_calculator`** for the total, and reply with each line plus "**Total: from $X AUD incl. GST**" and the FAQ ids. Add a fake-model test: "laptop screen and battery" → quote_calculator called with `["laptop_screen","laptop_battery"]` → total 328. Log the iteration in PROMPTS.md.
+
+**Tool used:** Codex.
+**Result:** Updated variant selection, taught the router to recognize service-list shorthand, and rendered completed multi-service quotes directly from the calculator result. Added fake-model coverage for the $328 quote and unresolved variants.
+
+### P5.3 Staff booking timeout confirmation
+
+> Bug (follow AGENTS.md): in the app, Staff mode with **Simulate booking timeout** ON → book a slot → Approve → "Booking confirmed · FX-1006" appears, but **no "timed out… recovered" note**. Expected: `create_booking` raises BookingTimeout after saving, the wrapper recovers via `find_booking_by_key`, and the app shows the info note.
+>
+> 1. Reproduce with `AppTest` (staff mode, toggle on, book, approve). Check whether `store.simulate_booking_timeout()` is True **inside the tool call during `resume()`**. The ContextVar from `demo.activate()` may not reach the agent's tool thread, or the toggle value may be read before the click.
+> 2. Fix it so the flag reliably reaches the tool on approve. Make sure `confirmed_bookings` carries `recovered_after_timeout` so `render_reply` shows the note.
+> 3. Make the confirmation reply mention it in plain words too ("The booking system was slow to answer, but your booking was saved: FX-…").
+> 4. Add an AppTest for this flow that asserts exactly one booking. Log the iteration in PROMPTS.md.
+
+**Tool used:** Codex.
+**Result:** Carried Staff timeout settings explicitly into tool execution, added a plain-language confirmation from the recovered booking artifact, and tested approval with and without inherited tool context and with simulation turned off.

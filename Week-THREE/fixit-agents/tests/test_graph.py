@@ -8,6 +8,7 @@ from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 
 from fixit import agents, graph, store, tools, turn
+from fixit.demo import DemoSession
 from fixit.router import Route
 
 
@@ -80,6 +81,67 @@ def test_quote_reply_uses_minimum_flag_currency_and_source(monkeypatch, service,
 
     assert result["tools_called"] == ["get_price"]
     assert result["reply"] == expected
+
+
+def test_multi_service_quote_uses_one_variant_per_service(monkeypatch):
+    calculate = Mock(wraps=tools.quote_calculator)
+    monkeypatch.setattr(agents.fixit_tools, "quote_calculator", calculate)
+
+    class MultiQuoteFake(ToolCallingFake):
+        def _generate(self, messages, *args, **kwargs):
+            prompt = next(message.text for message in messages if isinstance(message, SystemMessage))
+            assert "one price and one service key per requested service" in prompt
+            assert "always call quote_calculator" in prompt
+            assert "default to the standard laptop screen" in prompt
+            assert '"Assuming a standard laptop screen (non-touchscreen)."' in prompt
+            last = messages[-1]
+            if not isinstance(last, ToolMessage) or last.name != "quote_calculator":
+                return super()._generate(messages, *args, **kwargs)
+
+            assert json.loads(last.text)["total"] == 328
+            return ChatResult(generations=[ChatGeneration(message=AIMessage(
+                content="The total is $328.",
+            ))])
+
+    use_fake_models(monkeypatch, "quote", [
+        AIMessage(content="", tool_calls=[
+            call("get_price", {"service": "laptop screen"}, 1),
+            call("get_price", {"service": "laptop battery"}, 2),
+        ]),
+        AIMessage(content="", tool_calls=[
+            call("quote_calculator", {"items": ["laptop_screen", "laptop_battery"]}, 3),
+        ]),
+    ], model_class=MultiQuoteFake)
+
+    result = graph.ask("laptop screen and battery")
+
+    calculate.assert_called_once_with(["laptop_screen", "laptop_battery"])
+    assert result["tools_called"] == ["get_price", "get_price", "quote_calculator"]
+    assert "standard laptop screen (non-touchscreen)" in result["reply"]
+    assert result["reply"].splitlines()[2:] == [
+        "- laptop screen replacement: from $189 AUD incl. GST [FAQ-08]",
+        "- laptop battery replacement: from $139 AUD incl. GST [FAQ-10]",
+        "",
+        "**Total: from $328 AUD incl. GST** [FAQ-08] [FAQ-10]",
+    ]
+
+
+def test_quote_asks_about_ambiguous_phone_screen_before_total(monkeypatch):
+    calculate = Mock(wraps=tools.quote_calculator)
+    monkeypatch.setattr(agents.fixit_tools, "quote_calculator", calculate)
+    use_fake_models(monkeypatch, "quote", [
+        AIMessage(content="", tool_calls=[
+            call("get_price", {"service": "phone screen"}, 1),
+            call("get_price", {"service": "phone battery"}, 2),
+        ]),
+        AIMessage(content="Which phone screen do you need: Android, iPhone, or OLED?"),
+    ])
+
+    result = graph.ask("Quote a phone screen and battery.")
+
+    calculate.assert_not_called()
+    assert "Which phone screen" in result["reply"]
+    assert "Total:" not in result["reply"]
 
 
 @pytest.mark.parametrize("message", [
@@ -210,6 +272,7 @@ def test_booking_requires_approval(monkeypatch, booking_request, decision):
         "customer": "Test User", "device": "Dell Latitude",
         "service": tools.PRICE_LIST["laptop_battery"][3], "service_key": "laptop_battery",
         "price": 139, "starts_at": tools.PRICE_LIST["laptop_battery"][1], "currency": "AUD incl. GST",
+        "source": "FAQ-10",
         "slot_id": slots[0]["slot_id"], "date": slots[0]["date"], "time": slots[0]["time"],
     }
     assert store.load("bookings") == initial_bookings
@@ -238,7 +301,7 @@ def test_booking_recovers_timeout_after_approval(monkeypatch, booking_request):
     args, _ = booking_request
     use_fake_models(monkeypatch, "booking", [
         AIMessage(content="", tool_calls=[call("create_booking", args, 0)]),
-        AIMessage(content="Your booking is FX-1005."),
+        AIMessage(content="Your booking is confirmed."),
     ])
     monkeypatch.setenv("FIXIT_SIMULATE_TIMEOUT", "1")
     initial_count = len(store.load("bookings"))
@@ -248,9 +311,42 @@ def test_booking_recovers_timeout_after_approval(monkeypatch, booking_request):
     result = graph.resume(pending["thread_id"], "approve")
 
     assert len(store.load("bookings")) == initial_count + 1
-    assert store.load("bookings")[-1]["ref"] in result["reply"]
+    ref = store.load("bookings")[-1]["ref"]
+    assert f"The booking system was slow to answer, but your booking was saved: {ref}." in result["reply"]
+    assert result["confirmed_bookings"] == [
+        {"ok": True, "ref": ref, "recovered_after_timeout": True},
+    ]
     state = graph._GRAPH.get_state(graph._config(pending["thread_id"]))
     assert any("recovered_after_timeout" in message.text for message in state.values["messages"])
+
+
+def test_demo_sessions_isolate_data_and_timeout_in_graph_workers(monkeypatch, booking_request):
+    args, _ = booking_request
+    use_fake_models(monkeypatch, "booking", [])
+    build = graph.build_graph
+
+    def build_demo(**kwargs):
+        return build(ToolCallingFake(responses=[
+            AIMessage(content="", tool_calls=[call("create_booking", args, 0)]),
+            AIMessage(content="Booked."),
+        ]), **kwargs)
+
+    monkeypatch.setattr(graph, "build_graph", build_demo)
+    before = store.load("bookings")
+    first, second = DemoSession(), DemoSession()
+    try:
+        for session, simulate in ((first, True), (second, False)):
+            with session.activate(simulate_timeout=simulate):
+                assert store.load("bookings") == before
+                pending = graph.ask("Book the repair.", mode="staff")
+                result = graph.resume(pending["thread_id"], "approve")
+                assert result["confirmed_bookings"][0].get("recovered_after_timeout", False) is simulate
+                assert len(store.load("bookings")) == len(before) + 1
+        assert store.load("bookings") == before
+        assert first.path != second.path
+    finally:
+        first.close()
+        second.close()
 
 
 def test_unpriced_booking_proposal_cannot_be_approved(monkeypatch, booking_request):

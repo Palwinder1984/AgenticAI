@@ -79,29 +79,36 @@ def test_status_wrong_phone_looks_like_not_found():
 # --- create_booking ------------------------------------------------------------------
 def test_create_booking_happy_path():
     slot = first_free()
+    before = store.load("bookings")
     r = create_booking(slot_id=slot, **GOOD)
-    assert r["ok"] and r["ref"] == "FX-1005" and r["price"] == 139
-    assert next(s for s in store.load("slots") if s["slot_id"] == slot)["booked_by"] == "FX-1005"
+    bookings = store.load("bookings")
+    assert r["ok"] and r["ref"] == bookings[-1]["ref"] and r["price"] == 139
+    assert bookings[:-1] == before
+    assert next(s for s in store.load("slots") if s["slot_id"] == slot)["booked_by"] == r["ref"]
 
 
 def test_same_key_never_double_books():
     slot = first_free()
+    initial_count = len(store.load("bookings"))
     a = create_booking(slot_id=slot, **GOOD)
     b = create_booking(slot_id=slot, **GOOD)
     assert b["already_existed"] and a["ref"] == b["ref"]
-    assert len(store.load("bookings")) == 5
+    assert len(store.load("bookings")) == initial_count + 1
 
 
 def test_timeout_then_check_before_retry(monkeypatch):
     """The write succeeds but the reply is lost. Checking by key finds it: no second booking."""
     slot = first_free()
+    before = store.load("bookings")
     monkeypatch.setenv("FIXIT_SIMULATE_TIMEOUT", "1")
     with pytest.raises(BookingTimeout):
         create_booking(slot_id=slot, **GOOD)
     monkeypatch.delenv("FIXIT_SIMULATE_TIMEOUT")
-    assert find_booking_by_key("k-1")["ref"] == "FX-1005"
+    saved = find_booking_by_key("k-1")
+    assert saved == store.load("bookings")[-1]
     retry = create_booking(slot_id=slot, **GOOD)
-    assert retry["already_existed"] and len(store.load("bookings")) == 5
+    assert retry["already_existed"] and retry["ref"] == saved["ref"]
+    assert store.load("bookings") == [*before, saved]
 
 
 def test_taken_slot_rejected():

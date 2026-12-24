@@ -18,7 +18,9 @@ ROUTER_TIMEOUT = 12
 ROUTER_PROMPT = SystemMessage(content=(
     "Classify the latest FixIt customer request by intent, even when you do not know the answer. "
     "Use support for opening hours, shop policies, warranties and repair advice. "
-    "Use quote for repair prices and estimates. Use booking for availability, appointments "
+    "Use quote for repair prices and estimates. Treat a short list of repair services, such as "
+    "'laptop screen and battery', as a quote request when no other intent is stated. "
+    "Use booking for availability, appointments "
     "and repair status. Use earlier messages to resolve follow-ups, such as 'book the first one'. "
     "Use fallback for unclear, unrelated or multi-intent requests "
     "without a clear primary intent. Do not answer the request. "

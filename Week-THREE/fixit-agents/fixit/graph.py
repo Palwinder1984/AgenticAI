@@ -5,6 +5,8 @@ import json
 import re
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from contextvars import ContextVar, copy_context
 from functools import lru_cache
 from threading import Lock
 from time import monotonic
@@ -12,7 +14,7 @@ from typing import NotRequired, TypedDict
 from uuid import uuid4
 
 from langchain.agents.middleware import AgentMiddleware, hook_config
-from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.errors import GraphRecursionError
@@ -43,6 +45,7 @@ class FixItState(RouterState):
     mode: str
     selected_route: str
     reply: str
+    confirmed_bookings: list[dict]
 
 
 class Answer(TypedDict):
@@ -57,6 +60,7 @@ class Answer(TypedDict):
     summary: NotRequired[dict]
     summaries: NotRequired[list[dict]]
     question: NotRequired[str]
+    confirmed_bookings: NotRequired[list[dict]]
 
 
 class TurnLimits(AgentMiddleware):
@@ -77,6 +81,10 @@ class TurnLimits(AgentMiddleware):
     def wrap_tool_call(self, request, handler):
         turn: Turn = request.runtime.context
         turn.count_tool(request.tool_call["name"])
+        if turn.demo_settings is not None:
+            path, simulate_timeout = turn.demo_settings
+            with store.demo_data(path, simulate_timeout=simulate_timeout):
+                return handler(request)
         return handler(request)
 
 
@@ -132,7 +140,19 @@ def build_graph(model=None, *, checkpoint_path=None):
                 # Finish the parent node so a spent turn cannot retain an old interrupt.
                 return {**_reply(HANDOFF_REPLY), "selected_route": "handoff"}
             messages = result["messages"][len(state["messages"]):]
-            return {"messages": messages, "reply": messages[-1].text}
+            confirmed = [
+                msg.artifact for msg in messages
+                if isinstance(msg, ToolMessage) and msg.name == "create_booking"
+                and isinstance(msg.artifact, dict) and msg.artifact.get("ok")
+            ]
+            recovered = list(dict.fromkeys(
+                booking["ref"] for booking in confirmed if booking.get("recovered_after_timeout")
+            ))
+            if recovered:
+                notice = f"The booking system was slow to answer, but your booking was saved: {', '.join(recovered)}."
+                reply = "\n\n".join(filter(None, (messages[-1].text, notice)))
+                messages[-1] = messages[-1].model_copy(update={"content": reply})
+            return {"messages": messages, "reply": messages[-1].text, "confirmed_bookings": confirmed}
 
         return run
 
@@ -157,6 +177,7 @@ def build_graph(model=None, *, checkpoint_path=None):
 
 
 _GRAPH = None
+_session_graph = ContextVar("fixit_session_graph", default=None)
 _WORKERS = ThreadPoolExecutor(max_workers=4, thread_name_prefix="fixit-turn")
 _THREAD_LOCKS = tuple(Lock() for _ in range(32))
 
@@ -170,13 +191,23 @@ def _config(thread_id: str) -> dict:
     return {"recursion_limit": RECURSION_LIMIT, "configurable": {"thread_id": thread_id}}
 
 
+@contextmanager
+def use_graph(graph):
+    """Select a session-owned graph for ask() and resume()."""
+    token = _session_graph.set(graph)
+    try:
+        yield
+    finally:
+        _session_graph.reset(token)
+
+
 def _answer(start, thread_id, state, turn) -> Answer:
     decision, model_used = turn.classification
     decision = decision or state.get("route")
     model_used = model_used or state.get("router_model_used")
     with turn.lock:
         tools_called = list(turn.calls)
-    return {
+    answer: Answer = {
         "status": "done",
         "thread_id": thread_id,
         "reply": state["reply"],
@@ -186,6 +217,9 @@ def _answer(start, thread_id, state, turn) -> Answer:
         "tools_called": tools_called,
         "latency_ms": round((monotonic() - start) * 1000),
     }
+    if confirmed := state.get("confirmed_bookings"):
+        answer["confirmed_bookings"] = confirmed
+    return answer
 
 
 def _summary(args: dict) -> dict:
@@ -198,6 +232,7 @@ def _summary(args: dict) -> dict:
         "service_key": args.get("service"),
         "price": price[0] if price else None,
         "starts_at": price[1] if price else None,
+        "source": price[2] if price else None,
         "currency": "AUD incl. GST",
         "slot_id": args.get("slot_id"),
         "date": slot.get("date"),
@@ -259,14 +294,16 @@ def _resume_command(pending, decision, edits) -> Command:
 
 def _run(thread_id, *, message=None, mode=None, decision=None, edits=None) -> Answer:
     start = monotonic()
-    turn = Turn(deadline=start + TURN_SECONDS)
+    turn = Turn(deadline=start + TURN_SECONDS, demo_settings=store.demo_settings())
     handoff = {"reply": HANDOFF_REPLY, "selected_route": "handoff"}
     lock = _THREAD_LOCKS[hash(thread_id) % len(_THREAD_LOCKS)]
     if not lock.acquire(timeout=TURN_SECONDS):
         return _answer(start, thread_id, handoff, turn)
     future = None
     try:
-        graph = _GRAPH if _GRAPH is not None else _persistent_graph(store.data_dir() / "checkpoints.sqlite")
+        graph = _session_graph.get() or _GRAPH
+        if graph is None:
+            graph = _persistent_graph(store.data_dir() / "checkpoints.sqlite")
         config = _config(thread_id)
         snapshot = graph.get_state(config)
         pending = snapshot.interrupts
@@ -280,6 +317,7 @@ def _run(thread_id, *, message=None, mode=None, decision=None, edits=None) -> An
             inputs = {
                 "messages": [HumanMessage(content=message)],
                 "mode": mode, "route": None, "router_model_used": None, "reply": "",
+                "confirmed_bookings": [],
             }
         else:
             if not pending:
@@ -293,7 +331,7 @@ def _run(thread_id, *, message=None, mode=None, decision=None, edits=None) -> An
             inputs = _resume_command(pending[0], decision, edits)
 
         turn.check_deadline()
-        future = _WORKERS.submit(graph.invoke, inputs, config=config, context=turn)
+        future = _WORKERS.submit(copy_context().run, graph.invoke, inputs, config=config, context=turn)
         result = future.result(timeout=max(0, turn.deadline - monotonic()))
         if interrupts := result.get("__interrupt__"):
             return _pause_result(_answer(start, thread_id, result, turn), interrupts[0])

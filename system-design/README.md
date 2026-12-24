@@ -9,6 +9,7 @@ The design of every project in this repository: what each app is made of, how da
 | 1 | [Stock Portfolio App](../Week-ONE/Stock-Portfolio-App/) | Streamlit dashboard for US and ASX trades valued in AUD, with Yahoo Finance prices and XIRR | [Architecture and decisions](stock-portfolio-app.md) |
 | 1 | [Repair Job Insights](../Week-ONE/Repair-Job-Insights/) | Streamlit dashboard for repair workload, turnaround, revenue and ratings | [Architecture and decisions](repair-job-insights.md) |
 | 2 | [FixIt support bot (rag-engine)](../Week-TWO/rag-engine/) | RAG customer support bot: hybrid search, LangGraph flow, escalation, evaluations, Streamlit chat | [Architecture and decisions](fixit-rag-engine.md) |
+| 3 | [FixIt Agents](../Week-THREE/fixit-agents/) | Streamlit repair chat with specialist routing, quotes, bookings, approval, and per-session demo data | [Architecture and decisions](../Week-THREE/fixit-agents/DESIGN.md) |
 
 Course demos and practice notebooks are kept for learning and have no design of their own: [Week 1 LangChain basics](../Week-ONE/LangChain/), [Week 2 Session 1 RAG notebooks](../Week-TWO/Session1/), [LangChain Essentials](../LangChain-Essentials/) and the [Playground](../Playground/).
 

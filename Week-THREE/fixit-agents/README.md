@@ -8,7 +8,7 @@ All data is fictional.
 
 - [x] Step 1: data (`data/`), the 7 tools (`fixit/tools.py`), unit tests (`tests/`)
 - [x] Step 2: specialist agents · [x] 3: router graph · [x] 4: approval + checkpointer
-- [ ] 5: Streamlit · [ ] 6: evals · [ ] 7: doc + video
+- [x] 5: Streamlit · [ ] 6: evals · [ ] 7: doc + video
 
 `fixit.graph.ask(message, mode="customer", thread_id=None)` adds a message
 and returns `status`, `thread_id`, `reply`, `route`, `confidence`,
@@ -50,11 +50,24 @@ The router node returns a validated `Route(route, reason, confidence)` in
 `state["router_model_used"]`. If neither provider succeeds, it returns
 the `fallback` route with `router_model_used=None`.
 
-## Run
+## Run the app
+
+From the repository root, with the workspace dependencies installed:
+
+```bash
+uv run streamlit run Week-THREE/fixit-agents/app.py
+```
+
+The app warms retrieval once per server process before the first chat turn.
+Customer and staff modes start separate threads. Each browser session gets
+its own temporary bookings, slots, and SQLite checkpoints. **New conversation**
+clears the chat while keeping that session's demo bookings available for status
+checks. Switch to **Staff** and enable **Simulate booking timeout** before
+approving a booking to see the recovery message.
+
+## Tests and smoke scripts
 
 The graph smoke script warms retrieval once at startup, before any timed turn.
-For the planned Streamlit app, call `fixit.tools.warm_support_retrieval()`
-once per process before handling the first chat message.
 
 ```bash
 # from the repo root (Agentic-AI-Apps), once:
@@ -68,3 +81,20 @@ uv run --package fixit-agents python Week-THREE/fixit-agents/scripts/smoke_agent
 # rebuild the fictional data
 uv run python Week-THREE/fixit-agents/scripts/make_data.py
 ```
+
+## Live evaluations
+
+Run all 20 scripted conversations from the repository root:
+
+```bash
+uv run --package fixit-agents python Week-THREE/fixit-agents/evals/run_evals.py --label baseline
+```
+
+Each scenario starts with newly generated fictional bookings, slots and a SQLite
+checkpoint in a temporary directory. A configured `LANGSMITH_API_KEY` enables
+tracing for this run in the `fixit-agents` project. Retrieval warms before timing.
+Reports in `evals/results/` include a timestamped CSV and Markdown summary.
+`summary.md` shows the latest run. Use a new label after a prompt change to keep
+the two runs easy to compare. The runner exits nonzero if completion is below
+80%, no booking writes were observed, or an approval, duplicate or privacy
+check fails.

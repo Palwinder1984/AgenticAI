@@ -8,13 +8,39 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 
 DEFAULT_DIR = Path(__file__).resolve().parent.parent / "data"
+_demo_settings: ContextVar[tuple[Path, bool] | None] = ContextVar("fixit_demo", default=None)
+
+
+def demo_settings() -> tuple[Path, bool] | None:
+    """Return the session settings to carry into a graph turn."""
+    return _demo_settings.get()
 
 
 def data_dir() -> Path:
+    if settings := _demo_settings.get():
+        return settings[0]
     return Path(os.getenv("FIXIT_DATA_DIR", DEFAULT_DIR))
+
+
+def simulate_booking_timeout() -> bool:
+    if settings := _demo_settings.get():
+        return settings[1]
+    return os.getenv("FIXIT_SIMULATE_TIMEOUT") == "1"
+
+
+@contextmanager
+def demo_data(path: Path, *, simulate_timeout: bool = False):
+    """Apply session settings to the current turn without changing process environment."""
+    token = _demo_settings.set((path, simulate_timeout))
+    try:
+        yield
+    finally:
+        _demo_settings.reset(token)
 
 
 def load(name: str) -> list[dict]:

@@ -12,7 +12,6 @@ R = read only, W = changes data.
 """
 from __future__ import annotations
 
-import os
 import re
 import sys
 from datetime import date, datetime
@@ -97,13 +96,28 @@ def get_price(service: str) -> dict:
 
 # 3. R ---------------------------------------------------------------------------------
 def quote_calculator(items: list[str]) -> dict:
-    """Add up two or more services by key. Code does the arithmetic, never the model."""
+    """Add up two or more services by key. Pass one chosen key per requested service, excluding other variants. Code does the arithmetic, never the model."""
     if not items:
         return _err("no items given", "Use get_price first to find the service keys.")
     q = _week2_quote(items)
     if not q["lines"]:
         return _err(f"none of these are priced: {q['unknown_items']}", "Use get_price to find keys.")
     return {"ok": True, **q}
+
+
+def format_multi_service_quote(quote: dict, items: list[str]) -> str:
+    """Render a complete calculator result with its selected variants and sources."""
+    rows = []
+    if "laptop_screen" in items:
+        rows.append("The screen quote uses a standard laptop screen (non-touchscreen).")
+        rows.append("")
+    for line in quote["lines"]:
+        prefix = "from " if line["starts_at"] else ""
+        rows.append(f"- {line['item']}: {prefix}${line['price']} AUD incl. GST [{line['source']}]")
+    prefix = "from " if quote["total_is_minimum"] else ""
+    sources = " ".join(f"[{source}]" for source in quote["sources"])
+    rows.extend(("", f"**Total: {prefix}${quote['total']} AUD incl. GST** {sources}"))
+    return "\n".join(rows)
 
 
 # 4. R ---------------------------------------------------------------------------------
@@ -181,7 +195,7 @@ def _create_booking(customer_name: str, phone: str, device: str, service: str,
     store.save("bookings", bookings)
 
     # Failure injection: the write succeeded but the reply is "lost" (like a network timeout).
-    if os.getenv("FIXIT_SIMULATE_TIMEOUT") == "1":
+    if store.simulate_booking_timeout():
         raise BookingTimeout("booking service did not answer in time")
     price, starts_at, faq, name = PRICE_LIST[service]
     return {"ok": True, "ref": ref, "already_existed": False, "slot": {k: slot[k] for k in ("date", "time", "kind")},

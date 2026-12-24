@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 from threading import Lock
 from time import monotonic
 
@@ -17,6 +18,7 @@ class TurnLimit(Exception):
 @dataclass
 class Turn:
     deadline: float
+    demo_settings: tuple[Path, bool] | None = None
     classification: tuple[Route | None, str | None] = (None, None)
     calls: list[str] = field(default_factory=list)
     resumed_question: bool = False

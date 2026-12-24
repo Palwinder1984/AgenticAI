@@ -56,6 +56,7 @@ agent       agent       agent        ("I can help with…")
 
 - `rag-engine/retrieve.py`: the hybrid search becomes the `search_support_docs` tool.
 - `tools.py` `PRICE_LIST` / `quote_calculator`: the quote agent's tools.
+  Multi-service quotes resolve one variant per requested service and display the calculator's line items, minimum-price flags, total, and FAQ sources.
 - `corpora/support/`: FAQs, tickets, manuals.
 - **New, fictional data:** `slots.json` (technician diary) and `bookings.json`.
 
@@ -82,6 +83,6 @@ Keep a `PROMPTS.md` log of every vibe-coding prompt from step 1 onward (needed f
 3. Router graph + escalation + fallback. The classifier returns a validated `Route` and records the successful provider and model in `router_model_used`. It tries Nebius first and falls back to OpenAI `gpt-4o-mini` for a missing Nebius key or a failed classification. Specialists are built once per mode and use `FIXIT_LLM_PROVIDER` and `FIXIT_LLM_MODEL`.
 4. SQLite persists messages and pending interrupts by thread. Booking writes require the approval middleware, and `ask_human` pauses for missing information. Approval, edits, rejections, and answers resume the same turn with its remaining active time and tool budget. A booking timeout triggers a lookup by the same idempotency key.
 4b. *(Optional, only if time allows)* Move the tools behind an **MCP server**; agents connect as an **MCP client** (stdio → HTTP).
-5. Streamlit app (reuse the Week 2 UI). Call `fixit.tools.warm_support_retrieval()` once per process before the first timed turn.
-6. 20-scenario eval script.
+5. Streamlit app with the Week 2 visual style. The app caches retrieval warm-up across browser sessions. Each session owns a temporary diary, booking file, and SQLite graph. Mode changes reset the chat thread. Approval and clarification controls resume the current checkpoint. The turn carries the staff timeout setting and session data directory into tool execution. The confirmed booking artifact supplies the recovery notice and reference.
+6. Live evals run 20 scripted conversations against freshly generated fictional diaries. The runner observes booking tool calls and matches them to the approval and edited arguments. Timestamped reports retain routing, completion, safety checks and latency for prompt comparisons.
 7. Doc, video, submit.
